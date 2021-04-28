@@ -1,15 +1,15 @@
 <pre>
-pw-project-root/	----------------- LEVEL0
+pw-project-root/    ----------------- LEVEL0
 │										
-├── pipewire_0.3.26.orig.tar.gz			(AT THIS LEVEL,All out comes after building
-├── pipewire_0.3.26-3.debian.tar.xz			Will be saved)
+├── pipewire_0.3.26.orig.tar.gz	      (AT THIS LEVEL,All out comes after building
+├── pipewire_0.3.26-3.debian.tar.xz      Will be saved)
 │										
-└── pipewire-0.3.26	 ---------------- LEVEL1
-	│
-    ├── pipewire_source_files-3		(YOUR BUILDING HOME DIR, FROM HERE ALL BUILDING
-    ├── pipewire_source_files-2			RELATED COMMANDS WILL BE RUN)
+└── pipewire-0.3.26    ---------------- LEVEL1
+    │
+    ├── pipewire_source_files-3      (YOUR BUILDING HOME DIR, FROM HERE ALL BUILDING
+    ├── pipewire_source_files-2      RELATED COMMANDS WILL BE RUN)
     ├── pipewire_source_files-1		
-	│
+    │
     └── debian    ------------------- LEVEL2
         │   
         ├── upstream
@@ -40,7 +40,7 @@ copy `debian` dir from github and place under prev mention dir.
 
 ######################## SNAPSHOT OF LEVEL0 AFTER debuild command #################
 <pre>
-pw-project-root/	------------------> LEVEL0
+pw-project-root/    ------------------> LEVEL0
 │										
 ├── *.{ddeb,deb} --------------------->	1) NEW 
 ├── *.{dsc,changes,buildinfo} --------> 2) NEW			
@@ -114,7 +114,7 @@ The dh_install command will fall back to looking in debian/tmp for files, if it 
 						$1 : configure,purge,remove,abort-upgrade,abort-remove,abort-deconfigure
 						$2 : may exist don't know.
 EXAMPLE
-
+```
 #!/bin/sh
 # pipewire-audio-client-libraries.postinst, runs ldconfig
 set -e
@@ -127,7 +127,7 @@ case "$1" in
                *)
                ;;
 esac
-
+```
 trigger - trigger some action at a instance.
 
 *.maintscritp - maintainer script
@@ -141,24 +141,24 @@ trigger - trigger some action at a instance.
     └── debian    ------------------- LEVEL2
         │   
         ├── pipewire-bin
-		│	├── DEBIAN/
-		│	│	├── conffiles	_____
-		│	│	├── control			|
-		│	│	├── md5sums			|
-		│	│	├── postinst		|------- All files, Rests are directory
-		│	│	├── postrm			|
-		│	│	├── preinst			|
-		│	│	└── prerm		-----
-		│	├── etc
-		│	│   └── pipewire
-		│	│       └── media-session.d
-		│	├── lib
-		│	│   └── udev
-		│	│       └── rules.d
-		│	└── usr
-		│	    ├── bin
-		│	    └── share
-		│	
+        │	├── DEBIAN/
+        │	│	├── conffiles   _____
+        │	│	├── control         |
+        │	│	├── md5sums         |
+        │	│	├── postinst        |------- All files, Rests are directory
+        │	│	├── postrm          |
+        │	│	├── preinst         |
+        │	│	└── prerm       -----
+        │	├── etc
+        │	│   └── pipewire
+        │	│       └── media-session.d
+        │	├── lib
+        │	│   └── udev
+        │	│       └── rules.d
+        │	└── usr
+        │	    ├── bin
+        │	    └── share
+        │	
         ├── pipewire-locales
         ├── libspa-0.2-bluetooth
         ├── .
@@ -170,7 +170,6 @@ trigger - trigger some action at a instance.
         ├── tmp (DESTDIR)
 
 
-</pre>
 
 Under debian directory, directories will be created named sub packages mentioned under every "Package" section under control file. 
 Under each directory a DEBIAN dir is created, containing control,md5sums is created commonly.
@@ -181,3 +180,4 @@ debian-binary - only contains project version number
 conffiles - don't know.
 
 other dirs under a subpackage_name dir are files to be insalled on a real root system.
+</pre>
