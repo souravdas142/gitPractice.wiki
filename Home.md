@@ -1,4 +1,4 @@
-
+<pre>
 pw-project-root/	----------------- LEVEL0
 │										
 ├── pipewire_0.3.26.orig.tar.gz			(AT THIS LEVEL,All out comes after building
@@ -22,7 +22,7 @@ pw-project-root/	----------------- LEVEL0
         │   └── z
         ├── shilibs.local, *.shilibs.local, *.shilibs
         ├── rules
-        ├── prerm, preinst, postrm, postinst
+        ├── ${subpakcageName}.{pre,post}{rm,inst}
         ├── patches
         │   ├── *.series
         │   └── *.patch
@@ -30,7 +30,7 @@ pw-project-root/	----------------- LEVEL0
         ├── copyright
         ├── control
         └── changelog
-
+</pre>
 download a release of PW with tar.xz and rename to pipewire_0.3.26.orig.tar.gz and place it properly.
 extract this file rename the dir projectName-version-[Arch]
 copy `debian` dir from github and place under prev mention dir.
@@ -39,7 +39,7 @@ copy `debian` dir from github and place under prev mention dir.
 
 
 ######################## SNAPSHOT OF LEVEL0 AFTER debuild command #################
-
+<pre>
 pw-project-root/	------------------> LEVEL0
 │										
 ├── *.{ddeb,deb} --------------------->	1) NEW 
@@ -48,7 +48,7 @@ pw-project-root/	------------------> LEVEL0
 ├── pipewire_0.3.26.orig.tar.gz			
 ├── pipewire_0.3.26-3.debian.tar.xz		  
 │										
-
+<pre>
 
 		TO OBTAIN LEVEL0's 1) && 2) ALL COMMANDS (`debuild`,`buildpakcage`) HAVE TO RUN UNDER LEVEL1
 
@@ -132,3 +132,52 @@ trigger - trigger some action at a instance.
 
 *.maintscritp - maintainer script
 
+
+################### Snapshot of level 2 after building ################
+
+
+<pre>
+
+    └── debian    ------------------- LEVEL2
+        │   
+        ├── pipewire-bin
+		│	├── DEBIAN/
+		│	│	├── conffiles	_____
+		│	│	├── control			|
+		│	│	├── md5sums			|
+		│	│	├── postinst		|------- All files, Rests are directory
+		│	│	├── postrm			|
+		│	│	├── preinst			|
+		│	│	└── prerm		-----
+		│	├── etc
+		│	│   └── pipewire
+		│	│       └── media-session.d
+		│	├── lib
+		│	│   └── udev
+		│	│       └── rules.d
+		│	└── usr
+		│	    ├── bin
+		│	    └── share
+		│	
+        ├── pipewire-locales
+        ├── libspa-0.2-bluetooth
+        ├── .
+        ├── .
+        ├── .
+        ├── .
+        ├── .
+        ├── etc
+        ├── tmp (DESTDIR)
+
+
+</pre>
+
+Under debian directory, directories will be created named sub packages mentioned under every "Package" section under control file. 
+Under each directory a DEBIAN dir is created, containing control,md5sums is created commonly.
+control - the whole subsection control file related package.
+md5sums - md5checksums of files
+debian-binary - only contains project version number
+{post,pre}{inst,rm} - releated package's file
+conffiles - don't know.
+
+other dirs under a subpackage_name dir are files to be insalled on a real root system.
