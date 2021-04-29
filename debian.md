@@ -1,4 +1,4 @@
-<pre>
+```
 pw-project-root/    ----------------- LEVEL0
 │										
 ├── pipewire_0.3.26.orig.tar.gz	      (AT THIS LEVEL,All out comes after building
@@ -30,7 +30,7 @@ pw-project-root/    ----------------- LEVEL0
         ├── copyright
         ├── control
         └── changelog
-</pre>
+```
 download a release of PW with tar.xz and rename to pipewire\_0.3.26.orig.tar.gz and place it properly.
 extract this file rename the dir projectName-version-[Arch]
 copy `debian` dir from github and place under prev mention dir.
