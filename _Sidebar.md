@@ -6,8 +6,9 @@
   * [Random3](Home#now-come-to-some-debian-project-related-guides)
   * [Random4](Home#there-is-another-error-if-you-are-building-the-whole-project-with-preinstalled-pipewire)
 * [Debian](debian)
-* [Local Repo Creating](creating_local_Repo.md)
+* [Local Repo Creating](creating_local_Repo)
 * [Github Repo](githubRepo)
+* [About gpg](gpg)
 
 
 
