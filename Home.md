@@ -31,7 +31,7 @@ pw-project-root/    ----------------- LEVEL0
         ├── control
         └── changelog
 </pre>
-download a release of PW with tar.xz and rename to pipewire_0.3.26.orig.tar.gz and place it properly.
+download a release of PW with tar.xz and rename to pipewire\_0.3.26.orig.tar.gz and place it properly.
 extract this file rename the dir projectName-version-[Arch]
 copy `debian` dir from github and place under prev mention dir.
 
@@ -42,8 +42,8 @@ copy `debian` dir from github and place under prev mention dir.
 <pre>
 pw-project-root/    ------------------> LEVEL0
 │										
-├── *.{ddeb,deb} --------------------->	1) NEW 
-├── *.{dsc,changes,buildinfo} --------> 2) NEW			
+├── *.{ddeb,deb} --------------------->	1) NEW After *dpkg-buildpackage* command + ---|
+├── *.{dsc,changes,buildinfo} --------> 2) NEW After *debuild* command. < ------------|
 │										
 ├── pipewire_0.3.26.orig.tar.gz			
 ├── pipewire_0.3.26-3.debian.tar.xz		  
@@ -93,7 +93,7 @@ control - This is huge to understand. Its better to find online I will link a be
 			Depends: ${misc:Depends},${shilibs:Depends} will find at buildtime and substitue this variable.
 
 
-*.install - 
+\*.install - 
 
 If there are files that need to be installed into your package but your standard make install won't do it, put the filenames and destinations into this install file. They are installed by dh_install(1).[56] You should first check that there is not a more specific tool to use. For example, documents should be in the docs file and not in this one.
 
@@ -106,7 +106,7 @@ Alternatively, this install can have the name of the file only without the insta
 
 The dh_install command will fall back to looking in debian/tmp for files, if it doesn't find them in the current directory (or wherever you've told it to look using --sourcedir).
 
-*.links - symlinks
+\*.links - symlinks
 
 {pre,post}{inst,rm} - files are simple bash scripts. 
 
@@ -130,7 +130,7 @@ esac
 ```
 trigger - trigger some action at a instance.
 
-*.maintscritp - maintainer script
+\*.maintscritp - maintainer script
 
 
 ################### Snapshot of level 2 after building ################

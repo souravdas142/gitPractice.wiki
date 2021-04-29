@@ -55,7 +55,7 @@ to install, give
 
 
 
-If you are building use to  release, for a 15 days span, you may usually know what binaryies,files made after a building.
+#### If you are building use to  release, for a 15 days span, you may usually know what binaryies,files made after a building.
 
 But for a new relase, After building, may generate other new binaries,files. may delete binaris files, may change location. So 
 the question is how to figure it out, Its not simple manually because the initial install destination  generally `DISTDIR` tree is huge,
@@ -77,6 +77,54 @@ walking throught some steps to do it.
 
 that's it.
 
+#### What Configuration of the main PW project has been removed/modified/new from the previous release ?
+
+There are lots of options to configure pipewire default behaviour of building, ie. enable/disable support of a feature, changing installation dirs,
+some compilation option, some project test option and etc. You may manually find it out what is changed and what are the new options, but it takes
+lot of time. You can do the followings to view quickly what has been changed since last update.
+
+1. from the old release's woking dir, do, `meson setup build` and then do `meson configure -C build 2>&1 >> OldRelease.config` and stop here.
+2. for the new release do the same, your redirect file name should be *NewRelease.config*   
+3. Now diff `diff /path/to/{OldRelease.config,NewRelease.config}`
+4. You can clearly find out what has been changed since last release.
+
+
+
+
+
+### Now come to some debian Project Related Guides.
+
+
+
+While building you may find at the very last moment An error occured and building failed due to some `symbols` mismatch.
+
+**What is it ?**
+
+If there is a file, named ${subPackageNameUnderControl}.symbols, Its content will be matched with another `symbol` file under `DEBIAN/` which
+is under related **subProject** directory **After building the project**. If `diff` of both file not `null` then there is a mismatch
+(deleted/modified/New). And finally building process terminate with error generating a `patch` to `STDOUT`.
+
+**How to solve it?**
+
+Generally you need to `diff` of both file, Inspect what has been modifed. If you thinks you can figure it out from where extra symbols comes,
+deleted symbols or modified symbols, you can manually correct that file. Or ** Just copy the file from `DEBIAN` dir under related subProject to
+the parent's parent dir ie. the same location where original ${subPackageNameUnderControl}.symbols is located with the same name.
+
+thats it.
+
+
+### There is another error If you are building the whole project with preinstalled pipewire.
+
+If you find the following error at the very last moment of building.
+
+<pre>
+dpkg-shlibdeps: error: no dependency information found for /usr/lib/x86_64-linux-gnu/pipewire-0.3/jack/libjack.so.0 (used by debian/pipewire-tests/usr/libexec/installed-tests/pipewire-0.3/examples/jack/video-dsp-play)
+</pre>
+
+
+then backup `/usr/lib/x86_64-linux-gnu/pipewire-0.3/jack/libjack.so.0` this file and delete it. then rebuild again but with `-nc` option with `dpkg-buildpackage` to not to compile the main project again.
+
+**don't forget to replace your backuped file at the same location and do a `# ldconfig`**
 
 
 
