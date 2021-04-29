@@ -1,1 +1,13 @@
-_sidebar
+### CONTENTS
+
+* [Home](Home)
+  * [Random1](Home#if-you-are-building-use-to--release-for-a-15-days-span-you-may-usually-know-what-binaryiesfiles-made-after-a-building)
+  * [Random2](Home#what-configuration-of-the-main-pw-project-has-been-removedmodifiednew-from-the-previous-release-)
+  * [Random3](Home#now-come-to-some-debian-project-related-guides)
+  * [Random4](Home#there-is-another-error-if-you-are-building-the-whole-project-with-preinstalled-pipewire)
+* [Debian](debian)
+* [Repo Creating](creating_local_Repo.md)
+
+
+
+

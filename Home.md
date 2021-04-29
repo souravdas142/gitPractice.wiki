@@ -1,183 +1,142 @@
-<pre>
-pw-project-root/    ----------------- LEVEL0
-│										
-├── pipewire_0.3.26.orig.tar.gz	      (AT THIS LEVEL,All out comes after building
-├── pipewire_0.3.26-3.debian.tar.xz      Will be saved)
-│										
-└── pipewire-0.3.26    ---------------- LEVEL1
-    │
-    ├── pipewire_source_files-3      (YOUR BUILDING HOME DIR, FROM HERE ALL BUILDING
-    ├── pipewire_source_files-2      RELATED COMMANDS WILL BE RUN)
-    ├── pipewire_source_files-1		
-    │
-    └── debian    ------------------- LEVEL2
-        │   
-        ├── upstream
-        │   └── y
-        ├── trigger
-        ├── test
-        │   └── x
-        ├── *.symbols
-        ├── source
-        │   └── z
-        ├── shilibs.local, *.shilibs.local, *.shilibs
-        ├── rules
-        ├── ${subpakcageName}.{pre,post}{rm,inst}
-        ├── patches
-        │   ├── *.series
-        │   └── *.patch
-        ├── *.maintscript, *.links, *.install
-        ├── copyright
-        ├── control
-        └── changelog
-</pre>
-download a release of PW with tar.xz and rename to pipewire\_0.3.26.orig.tar.gz and place it properly.
-extract this file rename the dir projectName-version-[Arch]
-copy `debian` dir from github and place under prev mention dir.
+
+Its a meson project so, meson, ninja must be installed.
+
+meson hands over ninja to further compile process and ninja hands over make to further process
+
+download pipewire-version.tar.xz from release or clone from git.
+
+In case of clone 
+
+`git clone --depth 1 --branch master https://gitlab.com/pipwire/pipwire.git` for fast cloning
+
+untar the file and cd into that directory
+
+first check before building, whether all dependencies are installed.
+to check that give `meson setup build`, it warns all missing dependencies and create a building environment for the project.
+
+Now change Project build related options, 
+installation dirctory, udevdir, systemd dir,
+enabling,disabling some options...
+
+to do that, from current directory, give
+
+`meson configure build -D attribute=value`
+
+repeat above to change options, multiple times.
+
+for example goto pipewire/debian/rules [we will link it mentioning line number] file of this repo, see section dh_autobuilds
+it will be save under meson_options on working dir
+
+
+after setting all options, we need to build it now.
+
+give `meson compile -C build`  - this version may not support. generally it is may be(>= 0.57) of meson
+in this version `meson compile` pass all arguments after `compile` option to ninja for further build, we can manually do it,
+
+`ninja -C build`
+
+Its time to check if everything is ok, to test ninja build process give
+
+`ninja test -C build` or `meson test -C build`
+
+If Everything goes well upto now, its time to install the project into a fake root dir.
+
+you may set `DESTDIR` Environment variable to tell meson where to initially install the program.
+If you build it for any distribution,or any research purpose, set this Env. Variable is important as you need to package for redestribute it.
+If you build it for your own system you may go direct install in this case `DESTDIR` variable no need to set.
+
+though If you build for your own system, If you know how to package for your system, I recommend you make a package, because If we Install with our
+package manager, Our PM will be monitor and maintain whole system's consistency.
+
+to install, give
+`DESTDIR="/YOUR/FULLPATH" meson install -C build` if you are directly installing,
+`meson install -C build` is enough for that purpose.
 
 
 
 
-######################## SNAPSHOT OF LEVEL0 AFTER debuild command #################
-<pre>
-pw-project-root/    ------------------> LEVEL0
-│										
-├── *.{ddeb,deb} --------------------->	1) NEW After *dpkg-buildpackage* command + ---|
-├── *.{dsc,changes,buildinfo} --------> 2) NEW After *debuild* command. < ------------|
-│										
-├── pipewire_0.3.26.orig.tar.gz			
-├── pipewire_0.3.26-3.debian.tar.xz		  
-│										
-</pre>
+#### If you are building use to  release, for a 15 days span, you may usually know what binaryies,files made after a building.
 
-		TO OBTAIN LEVEL0's 1) && 2) ALL COMMANDS (`debuild`,`buildpakcage`) HAVE TO RUN UNDER LEVEL1
+But for a new relase, After building, may generate other new binaries,files. may delete binaris files, may change location. So 
+the question is how to figure it out, Its not simple manually because the initial install destination  generally `DISTDIR` tree is huge,
+may have thousands of file right?
 
-1) && 2) these files will generate if you want local build with (`dpkg-buildpackage -b -rfakeroot -uc -us -nc -k"YourMailId        	
-why this opn '-k' and "YOurMailId" - this is your gpg signature, will be searched by your mail,that you created while generating gpg key.
-[-uc,-us] - don't sign; -nc - don't compile again you previously compiled.
+The easiest way you can go with `git` local repo. Git is a varsatile VCS system to handle this situation. How ? trust me I am going to 
+walking throught some steps to do it.
 
 
-TO OBTAIN THIS DON'T DO PREV. INSTRUCTION. THIS INSTRUCTION FOR LAUNCHPAD PPA TO BE UPLOADED. `dput` should run at LEVEL0.
-2) ( "changes" file have all file's shachecksums that will be uploaded with `dput`)
-	( to upload to launchpad, at this level you have to run to generate 2) related files (`debuild -S -sa` with orig.tar.xz or 
-	without orig.tar.xz `dput -S sd`) this will generate all files need to be uploaded.
-	for this under `~/.devscripts` file you have to write a variable "DEBSIGN_KEYID=${YOUR_16CHAR_GPG_KEY_ID}"
+1. first build the same way as i mentioned above a just old release. After isntalling to `DESTDIR` stop here.
+2. build the current release and install it to another `DESTDIR`
+3. create a empty local  git repo.
+4. copy old release's `DESTDIR` to that git repo,cd into repo, and make them stage and commit initally.
+5. Now delete the Old release's `DESTDIR` from the repo with `rm -rf $DESTDIR`
+6. Copy New release's `DESTDIR` to the git repo, and rename the `DESTDIR` as the same as the Old release's `DESTDIR`
+7. VOILLA...!! We have done. No need to stage or commit. Just observe what is changed, deleted, New files Everything
+    you can determine from `git status && git status | grep deleted` and inspect all output thorowlly.
+8. Now determine for New files(New release), at where they should go (some goes to *.install, *.links and etc).
+9. How to handle files If one are deleted,modified,their dirs has been changed.
 
-WHAT IS GPG_KEY_ID - a short key 8 or 16 char long hexadecimal value of 40 char long gpg private key
-How to find that key? - `gpg --list-signatures` - run this, you will find it on last line before date.
-THIS SIGNATURE SHOULD MATCH WITH YOUR LAUNCHAPD SIGNATURE.
+that's it.
 
+#### What Configuration of the main PW project has been removed/modified/new from the previous release ?
 
+There are lots of options to configure pipewire default behaviour of building, ie. enable/disable support of a feature, changing installation dirs,
+some compilation option, some project test option and etc. You may manually find it out what is changed and what are the new options, but it takes
+lot of time. You can do the followings to view quickly what has been changed since last update.
 
-######################### DESCRIBE LEVEL2 ####################
-
-
-rules - Its a makefile syntax file containing how the main ${project_name} compiled, you can find all debhelper(package) based dh_automake or dh_${strings} commands.		after compiling, compiling test has been done, making all shlibs, find missing files and all etc. are done.
-
-copyright - Not that much of important
-
-changelog - your project changelog. from here actual project versioning done. will define how your package is important to a system and for which distro_code_name. list of changes since last released. your Full Name with '<'EmailId'>' and 'date' obtained from `date -R`. sign 'changelog file'  against your written mail id in changelog file's top. This email id should your gpg mail id.
-
-EXAMPLE - 
-
-pipewire (0.3.26-3) focal; urgency=medium
-
-  * New upstream release
-  * New pw-link tool added, I18n support, Add logind support.
-  * Many Bluetooth improvements, support for hardware volumes
-  * Support for 64 channel devices.
-
- -- Sourav Das <souravdas@gmail.com>  Sat, 24 Apr 2021 20:46:29 +0100
-
-control - This is huge to understand. Its better to find online I will link a best website for it. The important term is listed.
-			Depends: ${misc:Depends},${shilibs:Depends} will find at buildtime and substitue this variable.
+1. from the old release's woking dir, do, `meson setup build` and then do `meson configure -C build 2>&1 >> OldRelease.config` and stop here.
+2. for the new release do the same, your redirect file name should be *NewRelease.config*   
+3. Now diff `diff /path/to/{OldRelease.config,NewRelease.config}`
+4. You can clearly find out what has been changed since last release.
 
 
-\*.install - 
-
-If there are files that need to be installed into your package but your standard make install won't do it, put the filenames and destinations into this install file. They are installed by dh_install(1).[56] You should first check that there is not a more specific tool to use. For example, documents should be in the docs file and not in this one.
-
-This install file has one line per file installed, with the name of the file (relative to the top build directory) then a space then the installation directory (relative to the install directory). One example of where this is used is if a binary src/bar is left uninstalled; the install file might look like:
-
-src/bar usr/bin
-This means when this package is installed, there will be an executable command /usr/bin/bar.
-
-Alternatively, this install can have the name of the file only without the installation directory when the relative directory path does not change. This format is usually used for a large package that splits the output of its build into multiple binary packages using package-1.install, package-2.install, etc.
-
-The dh_install command will fall back to looking in debian/tmp for files, if it doesn't find them in the current directory (or wherever you've told it to look using --sourcedir).
-
-\*.links - symlinks
-
-{pre,post}{inst,rm} - files are simple bash scripts. 
-
-					  `set -e` should be maintaioned. positional parameters has been set.
-						$1 : configure,purge,remove,abort-upgrade,abort-remove,abort-deconfigure
-						$2 : may exist don't know.
-EXAMPLE
-```
-#!/bin/sh
-# pipewire-audio-client-libraries.postinst, runs ldconfig
-set -e
-
-case "$1" in
-       configure)
-               ldconfig
-               ;;
-       #abort-upgrade|abort-remove|abort-deconfigure)
-               *)
-               ;;
-esac
-```
-trigger - trigger some action at a instance.
-
-\*.maintscritp - maintainer script
 
 
-################### Snapshot of level 2 after building ################
 
+### Now come to some debian Project Related Guides.
+
+
+
+While building you may find at the very last moment An error occured and building failed due to some `symbols` mismatch.
+
+**What is it ?**
+
+If there is a file, named ${subPackageNameUnderControl}.symbols, Its content will be matched with another `symbol` file under `DEBIAN/` which
+is under related **subProject** directory **After building the project**. If `diff` of both file not `null` then there is a mismatch
+(deleted/modified/New). And finally building process terminate with error generating a `patch` to `STDOUT`.
+
+**How to solve it?**
+
+Generally you need to `diff` of both file, Inspect what has been modifed. If you thinks you can figure it out from where extra symbols comes,
+deleted symbols or modified symbols, you can manually correct that file. Or ** Just copy the file from `DEBIAN` dir under related subProject to
+the parent's parent dir ie. the same location where original ${subPackageNameUnderControl}.symbols is located with the same name.
+
+thats it.
+
+
+### There is another error If you are building the whole project with preinstalled pipewire.
+
+If you find the following error at the very last moment of building.
 
 <pre>
-
-    └── debian    ------------------- LEVEL2
-        │   
-        ├── pipewire-bin
-        │	├── DEBIAN/
-        │	│	├── conffiles   _____
-        │	│	├── control         |
-        │	│	├── md5sums         |
-        │	│	├── postinst        |------- All files, Rests are directory
-        │	│	├── postrm          |
-        │	│	├── preinst         |
-        │	│	└── prerm       -----
-        │	├── etc
-        │	│   └── pipewire
-        │	│       └── media-session.d
-        │	├── lib
-        │	│   └── udev
-        │	│       └── rules.d
-        │	└── usr
-        │	    ├── bin
-        │	    └── share
-        │	
-        ├── pipewire-locales
-        ├── libspa-0.2-bluetooth
-        ├── .
-        ├── .
-        ├── .
-        ├── .
-        ├── .
-        ├── etc
-        ├── tmp (DESTDIR)
-
-
-
-Under debian directory, directories will be created named sub packages mentioned under every "Package" section under control file. 
-Under each directory a DEBIAN dir is created, containing control,md5sums is created commonly.
-control - the whole subsection control file related package.
-md5sums - md5checksums of files
-debian-binary - only contains project version number
-{post,pre}{inst,rm} - releated package's file
-conffiles - don't know.
-
-other dirs under a subpackage_name dir are files to be insalled on a real root system.
+dpkg-shlibdeps: error: no dependency information found for /usr/lib/x86_64-linux-gnu/pipewire-0.3/jack/libjack.so.0 (used by debian/pipewire-tests/usr/libexec/installed-tests/pipewire-0.3/examples/jack/video-dsp-play)
 </pre>
+
+
+then backup `/usr/lib/x86_64-linux-gnu/pipewire-0.3/jack/libjack.so.0` this file and delete it. then rebuild again but with `-nc` option with `dpkg-buildpackage` to not to compile the main project again.
+
+**don't forget to replace your backuped file at the same location and do a `# ldconfig`**
+
+
+
+
+
+
+
+
+
+
+
+
+
+
