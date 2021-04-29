@@ -1,9 +1,9 @@
-					There is 2 types of Repo
-								|
-				|-----------------------------|
-				|							  |
-		hosting in github			hosting with apache 
-									server locally
+                       There is 2 types of Repo
+                                |
+                |-----------------------------|
+                |                             |
+         hosting in github           hosting with apache 
+                                       server locally
 
 
 In case of hosting in github you have to sign generated files because you are redistributing.
