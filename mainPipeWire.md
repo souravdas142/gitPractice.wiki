@@ -22,7 +22,7 @@ to do that, from current directory, give
 
 `meson configure build -D attribute=value`
 
-repeate above to change options, multiple times.
+repeat above to change options, multiple times.
 
 for example goto pipewire/debian/rules [we will link it mentioning line number] file of this repo, see section dh_autobuilds
 it will be save under meson_options on working dir
@@ -71,8 +71,9 @@ walking throught some steps to do it.
 4. copy old release's `DESTDIR` to that git repo,cd into repo, and make them stage and commit initally.
 5. Now delete the Old release's `DESTDIR` from the repo with `rm -rf $DESTDIR`
 6. Copy New release's `DESTDIR` to the git repo, and rename the `DESTDIR` as the same as the Old release's `DESTDIR`
-7. VOILLA...!! We have done. No need to stage or commit. Just observe what is changed, deleted, New files Everything you can determine from `git status`.
-8. Now determine for New files(New release), at where they should go
+7. VOILLA...!! We have done. No need to stage or commit. Just observe what is changed, deleted, New files Everything
+    you can determine from `git status && git status | grep deleted` and inspect all output thorowlly.
+8. Now determine for New files(New release), at where they should go (some goes to *.install, *.links and etc).
 9. How to handle files If one are deleted,modified,their dirs has been changed.
 
 that's it.
