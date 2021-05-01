@@ -1,82 +1,90 @@
-```
-pw-project-root/    ----------------- LEVEL0
-│										
-├── pipewire_0.3.26.orig.tar.gz	      (AT THIS LEVEL,All out comes after building
-├── pipewire_0.3.26-3.debian.tar.xz      Will be saved)
-│										
-└── pipewire-0.3.26    ---------------- LEVEL1
-    │
-    ├── pipewire_source_files-3      (YOUR BUILDING HOME DIR, FROM HERE ALL BUILDING
-    ├── pipewire_source_files-2      RELATED COMMANDS WILL BE RUN)
-    ├── pipewire_source_files-1		
-    │
-    └── debian    ------------------- LEVEL2
-        │   
-        ├── upstream
-        │   └── y
-        ├── trigger
-        ├── test
-        │   └── x
-        ├── *.symbols
-        ├── source
-        │   └── z
-        ├── shilibs.local, *.shilibs.local, *.shilibs
-        ├── rules
-        ├── ${subpakcageName}.{pre,post}{rm,inst}
-        ├── patches
-        │   ├── *.series
-        │   └── *.patch
-        ├── *.maintscript, *.links, *.install
-        ├── copyright
-        ├── control
-        └── changelog
-```
-download a release of PW with tar.xz and rename to pipewire\_0.3.26.orig.tar.gz and place it properly.
-extract this file rename the dir projectName-version-[Arch]
-copy `debian` dir from github and place under prev mention dir.
 
+**PROJECT DIRECTORY TREE**
 
-
-
-######################## SNAPSHOT OF LEVEL0 AFTER debuild command #################
 <pre>
-pw-project-root/    ------------------> LEVEL0
-│										
-├── *.{ddeb,deb} --------------------->	1) NEW After *dpkg-buildpackage* command + ---|
-├── *.{dsc,changes,buildinfo} --------> 2) NEW After *debuild* command. < ------------|
-│										
-├── pipewire_0.3.26.orig.tar.gz			
-├── pipewire_0.3.26-3.debian.tar.xz		  
+pw-project-root/    <b>----------------- LEVEL0</b>  
+│										  
+├── pipewire_0.3.26.orig.tar.gz	      (AT THIS LEVEL,All out comes after building  
+├── pipewire_0.3.26-3.debian.tar.xz      Will be saved)  
+│										  
+└── pipewire-0.3.26    <b>---------------- LEVEL1</b>  
+    │  
+    ├── pipewire_source_files-3      (YOUR BUILDING HOME DIR, FROM HERE ALL BUILDING  
+    ├── pipewire_source_files-2      RELATED COMMANDS WILL BE RUN)  
+    ├── pipewire_source_files-1		  
+    │  
+    └── debian   <b>------------------- LEVEL2</b>  
+        │     
+        ├── upstream  
+        │   └── y  
+        ├── trigger  
+        ├── test  
+        │   └── x  
+        ├── *.symbols  
+        ├── source  
+        │   └── z  
+        ├── shilibs.local, *.shilibs.local, *.shilibs  
+        ├── rules  
+        ├── ${subpakcageName}.{pre,post}{rm,inst}  
+        ├── patches  
+        │   ├── *.series  
+        │   └── *.patch  
+        ├── *.maintscript, *.links, *.install  
+        ├── copyright  
+        ├── control  
+        └── changelog  
+</pre>
+
+#### Debianization
+
+Download a new [release](https://gitlab.freedesktop.org/pipewire/pipewire/-/releases) of PW (file name ending with tar.gz) and rename to pipewire\_0.3.xx.orig.tar.gz and place under project dir properly (See above tree).
+untar this file and rename the untared dir `projectName-version[-Arch]` i.e. `pipewire-0.3.xx`
+copy `debian` dir from github local repo and place under `projectName-version[-Arch]` i.e. `pipewire-0.3.xx` dir.
+
+
+### SNAPSHOT OF LEVEL0 AFTER debuild command 
+<pre>
+pw-project-root/    <b>------------------> LEVEL0</b>  
+│										  
+├── *.{ddeb,deb} --------------------->	<b>(1) NEW</b> After <i>dpkg-buildpackage</i> command + ---|  
+├── *.{dsc,changes,buildinfo} --------> <b>(2) NEW</b> After <i>debuild</i> command. < ------------|  
+│										  
+├── pipewire_0.3.26.orig.tar.gz			  
+├── pipewire_0.3.26-3.debian.tar.xz		    
 │										
 </pre>
 
-		TO OBTAIN LEVEL0's 1) && 2) ALL COMMANDS (`debuild`,`buildpakcage`) HAVE TO RUN UNDER LEVEL1
+TO OBTAIN **LEVEL0's (1)** && **(2)** ALL COMMANDS (`debuild`,`buildpakcage`) HAVE TO RUN UNDER **LEVEL1**  
 
-1) && 2) these files will generate if you want local build with (`dpkg-buildpackage -b -rfakeroot -uc -us -nc -k"YourMailId        	
-why this opn '-k' and "YOurMailId" - this is your gpg signature, will be searched by your mail,that you created while generating gpg key.
-[-uc,-us] - don't sign; -nc - don't compile again you previously compiled.
-
-
-TO OBTAIN THIS DON'T DO PREV. INSTRUCTION. THIS INSTRUCTION FOR LAUNCHPAD PPA TO BE UPLOADED. `dput` should run at LEVEL0.
-2) ( "changes" file have all file's shachecksums that will be uploaded with `dput`)
-	( to upload to launchpad, at this level you have to run to generate 2) related files (`debuild -S -sa` with orig.tar.xz or 
-	without orig.tar.xz `dput -S sd`) this will generate all files need to be uploaded.
-	for this under `~/.devscripts` file you have to write a variable "DEBSIGN_KEYID=${YOUR_16CHAR_GPG_KEY_ID}"
-
-WHAT IS GPG_KEY_ID - a short key 8 or 16 char long hexadecimal value of 40 char long gpg private key
-How to find that key? - `gpg --list-signatures` - run this, you will find it on last line before date.
-THIS SIGNATURE SHOULD MATCH WITH YOUR LAUNCHAPD SIGNATURE.
+**(1)** && **(2)** these files will generate if you localy build with `dpkg-buildpackage -b -rfakeroot [-uc] [-us] [-nc] [-k"Your_GPG_MailId"]`   
+        	
+**'-k' and "YOur_GPG_MailId" -** Everything will be signed against your gpg signature. your gpg key will be identified by your  
+                                  gpg mail,that you created while generating gpg key.  
+**[-uc,-us] -** don't sign;   
+**-nc -** don't compile again you previously compiled.  
 
 
+TO OBTAIN **(2)** only DON'T DO PREV. INSTRUCTION. THIS INSTRUCTION FOR LAUNCHPAD PPA TO BE UPLOADED. `dput` should run under **LEVEL0**.  
 
-######################### DESCRIBE LEVEL2 ####################
+**(2) -** ( "*.changes" file have all file's shachecksums that need to be uploaded to launchpad with `dput`)  
+	( to upload to launchpad, at this level you have to run to generate **(2)** related files (`debuild -S -sa` with orig.tar.xz or   
+	without orig.tar.xz `dput -S sd`) this will generate all files need to be uploaded.  
+	for this under `~/.devscripts` file you have to write a variable "DEBSIGN_KEYID=${YOUR_16CHAR_GPG_KEY_ID}"  
+  
+WHAT IS GPG_KEY_ID - a short key 8 or 16 char long hexadecimal value of 40 char long gpg private key   
+How to find that key? - `gpg --list-signatures` - run this, you will find it on last line before date.   
+THIS SIGNATURE SHOULD MATCH WITH YOUR LAUNCHAPD SIGNATURE.   
 
 
-rules - Its a makefile syntax file containing how the main ${project_name} compiled, you can find all debhelper(package) based dh_automake or dh_${strings} commands.		after compiling, compiling test has been done, making all shlibs, find missing files and all etc. are done.
 
-copyright - Not that much of important
+### DESCRIBE LEVEL2
 
-changelog - your project changelog. from here actual project versioning done. will define how your package is important to a system and for which distro_code_name. list of changes since last released. your Full Name with '<'EmailId'>' and 'date' obtained from `date -R`. sign 'changelog file'  against your written mail id in changelog file's top. This email id should your gpg mail id.
+
+**rules** - Its a makefile syntax file containing how the main ${project_name} compiled, you can find all debhelper(package) based dh_automake or dh_${strings} commands.		after compiling, compiling test has been done, making all shlibs, find missing files and all etc. are done.
+
+**copyright** - Not that much of important
+
+**changelog** - your project changelog. from here actual project versioning done. will define how your package is important to a system and for which distro_code_name. list of changes since last released. your Full Name with '<'EmailId'>' and 'date' obtained from `date -R`. sign 'changelog file'  against your written mail id in changelog file's top. This email id should your gpg mail id.
 
 EXAMPLE - 
 
@@ -93,7 +101,7 @@ control - This is huge to understand. Its better to find online I will link a be
 			Depends: ${misc:Depends},${shilibs:Depends} will find at buildtime and substitue this variable.
 
 
-\*.install - 
+**\*.install -** 
 
 If there are files that need to be installed into your package but your standard make install won't do it, put the filenames and destinations into this install file. They are installed by dh_install(1).[56] You should first check that there is not a more specific tool to use. For example, documents should be in the docs file and not in this one.
 
@@ -106,13 +114,14 @@ Alternatively, this install can have the name of the file only without the insta
 
 The dh_install command will fall back to looking in debian/tmp for files, if it doesn't find them in the current directory (or wherever you've told it to look using --sourcedir).
 
-\*.links - symlinks
+**\*.links -** symlinks
 
-{pre,post}{inst,rm} - files are simple bash scripts. 
+**{pre,post}{inst,rm} -** files are simple bash scripts. 
 
-					  `set -e` should be maintaioned. positional parameters has been set.
-						$1 : configure,purge,remove,abort-upgrade,abort-remove,abort-deconfigure
-						$2 : may exist don't know.
+      `set -e` should be maintaioned. positional parameters has been set.  
+	   $1 : configure,purge,remove,abort-upgrade,abort-remove,abort-deconfigure  
+	   $2 : may exist don't know.  
+
 EXAMPLE
 ```
 #!/bin/sh
@@ -128,17 +137,19 @@ case "$1" in
                ;;
 esac
 ```
-trigger - trigger some action at a instance.
+**For More information [See here](https://medium.com/swlh/introduction-to-debian-maintainer-script-flow-charts-6f76423b80d9)**
 
-\*.maintscritp - maintainer script
+**trigger -** trigger some action at a instance.
+
+**\*.maintscript** - maintainer script
 
 
-################### Snapshot of level 2 after building ################
+### Snapshot of level 2 after building 
 
 
 <pre>
 
-    └── debian    ------------------- LEVEL2
+    └── debian    <b>------------------- LEVEL2</b>
         │   
         ├── pipewire-bin
         │	├── DEBIAN/
@@ -169,15 +180,14 @@ trigger - trigger some action at a instance.
         ├── etc
         ├── tmp (DESTDIR)
 
-
-
-Under debian directory, directories will be created named sub packages mentioned under every "Package" section under control file. 
-Under each directory a DEBIAN dir is created, containing control,md5sums is created commonly.
-control - the whole subsection control file related package.
-md5sums - md5checksums of files
-debian-binary - only contains project version number
-{post,pre}{inst,rm} - releated package's file
-conffiles - don't know.
-
-other dirs under a subpackage_name dir are files to be insalled on a real root system.
 </pre>
+
+Under debian directory, directories will be created named sub packages mentioned under every "Package" section under control file.   
+Under each directory a DEBIAN dir is created, containing control,md5sums is created commonly.   
+**control -** the whole subsection control file related package.   
+**md5sums -** md5checksums of files   
+**debian-binary -** only contains project version number    
+**{post,pre}{inst,rm} -** releated package's file    
+**conffiles -** don't know.    
+
+other dirs under a subpackage_name dir are files to be insalled on a real root system.    

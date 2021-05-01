@@ -113,6 +113,7 @@ the parent's parent dir ie. the same location where original ${subPackageNameUnd
 
 thats it.
 
+**For more information Read - [here](https://wiki.kubuntu.org/stefanlsd/dpkg-gensymbols).**
 
 ### There is another error If you are building the whole project with preinstalled pipewire.
 

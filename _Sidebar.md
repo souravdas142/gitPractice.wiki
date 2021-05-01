@@ -7,8 +7,9 @@
   * [Random4](Home#there-is-another-error-if-you-are-building-the-whole-project-with-preinstalled-pipewire)
 * [Debian](debian)
 * [Local Repo Creating](creating_local_Repo)
+* [Real LAUNCHPAD PPA REPO](Creating_LP_PPA_Upload)
 * [Github Repo](githubRepo)
-* [About gpg](gpg)
+* [All about GPG](gpg)
 
 
 
