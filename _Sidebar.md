@@ -10,6 +10,7 @@
 * [Real LAUNCHPAD PPA REPO](Creating_LP_PPA_Upload)
 * [Github Repo](githubRepo)
 * [All about GPG](gpg)
+* [Troubleshooting](Troubleshooting)
 
 
 

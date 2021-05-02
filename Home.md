@@ -1,28 +1,26 @@
 
-Its a meson project so, meson, ninja must be installed.
+Its a meson project so, [meson](https://github.com/mesonbuild/meson), [ninja](https://github.com/ninja-build/ninja) must be installed. To install these consult with your distro's package manager. `meson` creates build files for ninja that to be processed further. 
 
-meson hands over ninja to further compile process and ninja hands over make to further process
+download pipewire-version.tar.xz from [release](https://gitlab.freedesktop.org/pipewire/pipewire/-/releases) or clone from git to use `master` branch.
 
-download pipewire-version.tar.xz from release or clone from git.
+If you want to use `master` branch of PW, **(Remember `master` branch may have full of bugs, I don't recommend it)** 
 
-In case of clone 
+`git clone --depth 1 --branch master https://gitlab.com/pipwire/pipwire.git` for fast cloning  
 
-`git clone --depth 1 --branch master https://gitlab.com/pipwire/pipwire.git` for fast cloning
+untar the file and cd into that directory  
 
-untar the file and cd into that directory
+before building check first, whether all dependencies are installed.  
+to check that give `meson setup build`, it warns all missing dependencies and create a building environment for the project by creating `build/`.  
 
-first check before building, whether all dependencies are installed.
-to check that give `meson setup build`, it warns all missing dependencies and create a building environment for the project.
-
-Now change Project build related options, 
-installation dirctory, udevdir, systemd dir,
+Now change Project build related options,   
+installation dirctory, udevdir, systemd dir,  
 enabling,disabling some options...
 
 to do that, from current directory, give
 
-`meson configure build -D attribute=value`
+`meson configure build -D attribute1=value1 -D attribute2=value2 ....`
 
-repeat above to change options, multiple times.
+**For more details on configuration Options and building instruection see [here](https://www.linuxfromscratch.org/blfs/view/svn/multimedia/pipewire.html)**
 
 for example goto pipewire/debian/rules [we will link it mentioning line number] file of this repo, see section dh_autobuilds
 it will be save under meson_options on working dir
