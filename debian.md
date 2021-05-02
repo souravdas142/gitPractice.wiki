@@ -70,7 +70,6 @@ TO OBTAIN **(2)** only DON'T DO PREV. INSTRUCTION. THIS INSTRUCTION FOR LAUNCHPA
 	( to upload to launchpad, at this level you have to run to generate **(2)** related files (`debuild -S -sa` with orig.tar.xz or   
 	without orig.tar.xz `dput -S sd`) this will generate all files need to be uploaded.  
 	for this under `~/.devscripts` file you have to write a variable "DEBSIGN_KEYID=${YOUR_16CHAR_GPG_KEY_ID}"  
-  
 WHAT IS GPG_KEY_ID - a short key 8 or 16 char long hexadecimal value of 40 char long gpg private key   
 How to find that key? - `gpg --list-signatures` - run this, you will find it on last line before date.   
 THIS SIGNATURE SHOULD MATCH WITH YOUR LAUNCHAPD SIGNATURE.   
@@ -141,7 +140,7 @@ esac
 
 **trigger -** trigger some action at a instance.
 
-**\*.maintscript** - maintainer script
+**\*.maintscript** - {pre,post}{inst,rm} scripts are called maintscript. As a novice maintainer, you should avoid any manual editing of maintainer scripts because they are problematic. For more information refer to the [Debian Policy Manual, 6 "Package maintainer scripts and installation procedure"](http://www.debian.org/doc/debian-policy/ch-maintainerscripts.html), and take a look at the example files provided by dh_make.
 
 
 ### Snapshot of level 2 after building 
