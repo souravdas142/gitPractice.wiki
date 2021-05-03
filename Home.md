@@ -121,6 +121,7 @@ If your system doesn't have any sound, please reboot
 
 # :book: Wiki
 
+- [This Repo Wiki](wiki)
 - [Upstream-README](https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/master/README.md)
 - [Upstream-wiki](https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/home)
 - **Gentoo**

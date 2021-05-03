@@ -1,7 +1,8 @@
 ### CONTENTS      
       
-* [Home](README)
-* [Compiling](Compiling)      
+* :house: [Home](README)
+* :gear: [Compiling](Compiling)      
+  * [Installing Build Depends](Compiling#installing-build-dependencies)      
   * [Getting PipeWire Sources](Compiling#getting-pipewire-sources)      
   * [Checking Dependencies](Compiling#checking-dependencies)      
   * [Changing Meson Options](Compiling#changing-meson-options) 

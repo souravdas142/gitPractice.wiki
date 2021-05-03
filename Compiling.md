@@ -1,36 +1,66 @@
 
-Its a meson project so, [meson](https://github.com/mesonbuild/meson), [ninja](https://github.com/ninja-build/ninja) must be installed. To install these consult with your distro's package manager. `meson` creates build files for ninja that to be processed further. 
+pewire uses a build tool called [Meson](https://github.com/mesonbuild/meson) as a basis for its build process.  It's a tool with some resemblance to Autotools and CMake. Meson again generates build files for a lower level build tool called [Ninja](https://github.com/ninja-build/ninja) working in about the same level of abstraction as more familiar GNU Make does. 
+
+#### Installing Build Dependencies      
+     
+**Step 1 -** Add Launchpad [PPA](Home#add-the-launchpad-ppa)    
+**Step 2 -** Enable deb Source for this PPA.    
+```bash       
+sudo sed -i 's/^#//' /etc/apt/sources.list.d/pipewire-debian* && sudo apt-get update       
+```       
+**Step 3 -**       
+instal the build-dependencies       
+       
+```bash       
+sudo apt-get build-dep pipewire       
+```       
+Thats it Our Build Environment is ready to build PipeWire.
+       
 
 #### Getting PipeWire Sources
 
-download pipewire-version.tar.gz from [release](https://gitlab.freedesktop.org/pipewire/pipewire/-/releases) or clone from gitlab to use [`master`](https://gitlab.freedesktop.org/pipewire/pipewire/) **(Remember `master` branch may have full of bugs, I don't recommend it)** branch.
+Download pipewire-version.tar.gz from [release](https://gitlab.freedesktop.org/pipewire/pipewire/-/releases) or clone from gitlab to use [`master`](https://gitlab.freedesktop.org/pipewire/pipewire/) **(Remember `master` branch may have full of bugs, I don't recommend it)** branch.
 
-...Or to use `master` branch
-`git clone --depth 1 --branch master https://gitlab.com/pipwire/pipwire.git` for fast cloning  
+...Or to use `master` branch for fast cloning, issue -    
+
+```bash
+git clone --depth 1 --branch master https://gitlab.com/pipwire/pipwire.git
+```
 
 untar the file and cd into that directory or cd into cloned repo directory. 
 
 #### Checking Dependencies
 
-before building check first, whether all dependencies are installed.  
-to check that execute `meson setup build`, it warns all missing dependencies and create a building environment for the project by creating `build/`.  
+Meson uses a user-specified build directory and all files produced by Meson are in that build directory.     
+ This build directory will be called `build/` in this document.     
+
+Generate the build files for Ninja and check whether all build-dependencies are satisfied or not.     
+
+```bash
+meson setup build
+```
 
 #### Changing Meson Options
 
-Now change meson options (Project build related options), according to your requirements.  
+
+Once this is done, the next step is to review the build options:     
+
+`meson configure build`     
+
+Now change meson/build options according to your requirements.  
 you can change installation `prefix`, `udevrulesdir`, `systemd-user-unit-dir` and etc. You can enable,disable some features, supports etc.
 `prefix` must be a absulte path, all relative paths resides under `prefix`.
 
-To change options, execute from the current directory.
+To change build options, execute from the current directory.
 
 `meson configure build -D opt1=value1 -D opt2=value2 ....`
 
-for example, What option you should change, [goto](https://github.com/pipewire-debian/pipewire-debian/blob/7157f0725eb53592bf272bd3285e74408dab4675/pipewire/debian/rules#L24-L37) Line24.
-all configuraion will be saved under `meson_options.txt` under working dir
+for example, What option you should change, [goto](https://github.com/pipewire-debian/pipewire-debian/blob/7157f0725eb53592bf272bd3285e74408dab4675/pipewire/debian/rules#L24-L37) Line24.        
+Pipewire specific build options are listed in the "Project options" section. They are defined in meson_options.txt.      
 
-**For more details on configuration Options and building instruection see [here](https://www.linuxfromscratch.org/blfs/view/svn/multimedia/pipewire.html)**
+**For more details on configuration Options and building instruction see [here](https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/master/INSTALL.md) and [here](https://www.linuxfromscratch.org/blfs/view/svn/multimedia/pipewire.html)**       
 
-#### Compiling PipeWire
+#### Compiling PipeWire         
 
 
 After configuring all options, we need to compile it now. Recheck whether everything is ok or not.     
