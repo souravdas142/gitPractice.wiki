@@ -2,7 +2,7 @@
 
 # General Troubleshoot
 
-## If sound doesn't come to your headset/speaker
+## If there is no sound comming from your headset/speaker
 
 **Step 1 :** first check your PipeWire server is working 
 
