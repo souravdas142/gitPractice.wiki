@@ -1,5 +1,6 @@
 ### CONTENTS      
       
+* [Home](README)
 * [Compiling](Compiling)      
   * [Getting PipeWire Sources](Compiling#getting-pipewire-sources)      
   * [Checking Dependencies](Compiling#checking-dependencies)      
