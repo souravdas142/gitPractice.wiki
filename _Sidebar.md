@@ -9,7 +9,7 @@
   * [Installing PipeWire](Home#installing-pipewire)
   * [Some Tricks & Tips](Home#some-tricks)
 * [Describing Project Tree](debian)      
-* **Creating Repo
+* **Creating Repo**
   * [Creating Local Repo](creating_local_Repo)      
   * [Creating Github Repo](githubRepo)      
   * [Creating LAUNCHPAD PPA REPO](Creating_LP_PPA_Upload)      
