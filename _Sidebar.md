@@ -16,7 +16,7 @@
   * [Launchpad PPA Repo](Creating-Launchpad-PPA-And-Upload)      
 * [All about GPG](All-About-GPG)      
 * [Multiple SSH Keys](All-About-GPG#multiple-ssh)      
-* **Troubleshooting**      
+* :hammer_and_wrench: **Troubleshooting**      
    * [Troubleshooting the PW](Troubleshooting)           
    * [Troubleshooting the build process](Compiling#troubleshooting-the-building-process-for-debian)          
       
