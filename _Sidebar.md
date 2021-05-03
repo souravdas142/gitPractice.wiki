@@ -1,6 +1,6 @@
 ### CONTENTS      
       
-* :house: [Home](README)
+* :house: [Home](Home)
 * :gear: [Compiling](Compiling)      
   * [Installing Build Depends](Compiling#installing-build-dependencies)      
   * [Getting PipeWire Sources](Compiling#getting-pipewire-sources)      
