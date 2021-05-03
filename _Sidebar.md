@@ -12,8 +12,8 @@
 * [Describing Project Tree](Describing-Project-Tree)      
 * **Creating Repo**
   * [Creating Local Repo](Creating-Local-Repo)      
-  * [Creating Github Repo](Hosting-a-Github-Repo)      
-  * [Creating LAUNCHPAD PPA REPO](Creating-Launchpad-PPA-And-Upload)      
+  * [Hosting Github Repo](Hosting-a-Github-Repo)      
+  * [Creating Launchpad PPA REPO](Creating-Launchpad-PPA-And-Upload)      
 * [All about GPG](All-About-GPG)      
 * [Multiple SSH Keys](All-About-GPG#multiple-ssh)      
 * **Troubleshooting**      
