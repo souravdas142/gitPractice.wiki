@@ -11,9 +11,9 @@
   * [Some Tricks & Tips](Compiling#some-tricks)
 * [Describing Project Tree](Describing-Project-Tree)      
 * **Creating Repo**
-  * [Creating Local Repo](Creating-Local-Repo)      
+  * [Local Repo](Creating-Local-Repo)      
   * [Hosting Github Repo](Hosting-a-Github-Repo)      
-  * [Creating Launchpad PPA Repo](Creating-Launchpad-PPA-And-Upload)      
+  * [Launchpad PPA Repo](Creating-Launchpad-PPA-And-Upload)      
 * [All about GPG](All-About-GPG)      
 * [Multiple SSH Keys](All-About-GPG#multiple-ssh)      
 * **Troubleshooting**      
