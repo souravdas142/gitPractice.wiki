@@ -13,7 +13,7 @@
 * **Creating Repo**
   * [Creating Local Repo](Creating-Local-Repo)      
   * [Hosting Github Repo](Hosting-a-Github-Repo)      
-  * [Creating Launchpad PPA REPO](Creating-Launchpad-PPA-And-Upload)      
+  * [Creating Launchpad PPA Repo](Creating-Launchpad-PPA-And-Upload)      
 * [All about GPG](All-About-GPG)      
 * [Multiple SSH Keys](All-About-GPG#multiple-ssh)      
 * **Troubleshooting**      
