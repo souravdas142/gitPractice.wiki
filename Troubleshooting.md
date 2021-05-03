@@ -36,8 +36,8 @@
 
 # Other Troubleshooting Page
 
-[Upstream](https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Troubleshooting)
-[Arch-Linux](https://wiki.archlinux.org/title/PipeWire#Troubleshooting)
-[Gentoo](https://wiki.gentoo.org/wiki/PipeWire#Fixes_and_workarounds)
+[Upstream](https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Troubleshooting)  
+[Arch-Linux](https://wiki.archlinux.org/title/PipeWire#Troubleshooting)    
+[Gentoo](https://wiki.gentoo.org/wiki/PipeWire#Fixes_and_workarounds)    
 
 
