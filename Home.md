@@ -1,6 +1,8 @@
 
 Its a meson project so, [meson](https://github.com/mesonbuild/meson), [ninja](https://github.com/ninja-build/ninja) must be installed. To install these consult with your distro's package manager. `meson` creates build files for ninja that to be processed further. 
 
+#### Getting PipeWire Sources
+
 download pipewire-version.tar.gz from [release](https://gitlab.freedesktop.org/pipewire/pipewire/-/releases) or clone from gitlab to use [`master`](https://gitlab.freedesktop.org/pipewire/pipewire/) **(Remember `master` branch may have full of bugs, I don't recommend it)** branch.
 
 ...Or to use `master` branch
@@ -8,8 +10,12 @@ download pipewire-version.tar.gz from [release](https://gitlab.freedesktop.org/p
 
 untar the file and cd into that directory or cd into cloned repo directory. 
 
+#### Checking Dependencies
+
 before building check first, whether all dependencies are installed.  
 to check that execute `meson setup build`, it warns all missing dependencies and create a building environment for the project by creating `build/`.  
+
+#### Changing Meson Options
 
 Now change meson options (Project build related options), according to your requirements.  
 you can change installation `prefix`, `udevrulesdir`, `systemd-user-unit-dir` and etc. You can enable,disable some features, supports etc.
@@ -24,14 +30,23 @@ all configuraion will be saved under `meson_options.txt` under working dir
 
 **For more details on configuration Options and building instruection see [here](https://www.linuxfromscratch.org/blfs/view/svn/multimedia/pipewire.html)**
 
+#### Compiling PipeWire
 
-After configuring all options, we need to compile it now. Recheck whether everything is ok or not.
 
-Then compile with `meson compile -C build`  - this version may not support in older meson (< 0.57).
-`meson compile` pass all arguments after `compile` to ninja for further compile, we can manually do it, by
+After configuring all options, we need to compile it now. Recheck whether everything is ok or not.     
 
-`ninja -C build`
+To compile PipeWire, issue    
+```bash
+meson compile -C build    # this version may not support in older meson (< 0.57).
+```
 
+`meson compile` pass all arguments after `compile` to ninja for further compile, we can manually do it, by      
+
+```bash
+ninja -C build    # You can use this for older version of meson
+```
+
+#### Unit Testing PipeWire build
 
 To test the result, issue :  `meson test -C build` or `ninja test -C build`
 
@@ -54,6 +69,9 @@ The `meson test` command, (From the man page)
        git bisect run meson test -C build_dir
 
 
+#### Installing PipeWire
+
+
 If Everything goes well upto now, its time to install the project into a fakeroot dir.
 
 you may set `DESTDIR` Environment variable to tell meson where to initially install the program.
@@ -70,13 +88,16 @@ or if you are directly installing, issue :
 `meson install -C build` is enough for that purpose.
 
 
+### Some Tricks
 
 
-**If you are compiling a use to release, for a 15 days span, you may usually know what binaryies,files made after a building process.**
+**If you are compiling a current release for 2-3 times, you may usually know what binaryies,files made after a building process.**
 
-But for a new relase, After building, may generate other new binaries,files. may delete binaris, files, they may change locations. So 
-the question is how to figure it out, Its not simple manually because the initial install destination  generally `DISTDIR` tree is huge,
-may have thousands of file right?
+But for a new relase, After building, may generates other new binaries,files, may be there is deleted binaris, files from prev. version, they may change locations.           
+<p>
+     So the question is how to figure it out, Its not simple manually because the initial install destination  generally `DISTDIR` tree is huge,
+may have thousands of files right?
+</p>
 
 The easiest way you can go with `git` local repo. Git is a varsatile VCS system to handle this situation. How ? trust me I will
 walking you through some steps to do it.
@@ -95,7 +116,7 @@ that's it.
 
 
 
-#### What meson options (Configuration of the main PW project) has been removed/modified/new from the previous release ?
+**What meson options (Configuration of the main PW project) has been removed/modified/new from the previous release ?**   
 
 There are lots of options to configure pipewire's default behaviour for building, ie. enable/disable support of a feature, changing installation dirs,
 some compilation options, some project test option and etc. You may manually find it out what is changed and what are the new options, but it takes
@@ -109,7 +130,7 @@ lot of time. You can do the followings to view quickly what has been changed sin
 
 
 
-###  Troubleshooting the building process for Debian 
+##  Troubleshooting the building process for Debian 
 
 
 
@@ -129,7 +150,7 @@ thats it.
 
 **For more information Read - [here](https://wiki.kubuntu.org/stefanlsd/dpkg-gensymbols).**
 
-### There is another error If you are building the whole project with preinstalled pipewire.
+**There is another error If you are building the whole project with preinstalled pipewire.**
 
 If you find the following error at the very last moment of building.
 

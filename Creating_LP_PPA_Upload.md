@@ -315,25 +315,27 @@ Launchpad first sees `package B` whether is available in your PPA or not, then s
 Thats mean if `package B` can't be resolved by official repositories or PPA, your PPA depends on, then you  
 have to provide `package B` in your PPA to be building first before `package A`. Now suppose `package B` depends on `package C`
 and also couldn't be solved by official repo or your dependent PPA, you also have to provide `package C` to be build first  
-befor building `package B` and **so on**.
+before building `package B` and **so on**.
 
 So make sure any dependencies you require are available in each of the distros you're building the packages for (or copying the packages to in PPAs).
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
 
+### For more information checkout -    
 
+**[Debian New Maintainers' Guide](https://www.debian.org/doc/manuals/maint-guide/)**   
 
+**[Simple packaging Tutorial](https://wiki.debian.org/SimplePackagingTutorial)**   
 
-
-
-
-
-
-
-
-**For more information checkout - [Debian New Maintainers' Guide](https://www.debian.org/doc/manuals/maint-guide/)**
-
-**[Simple packaging Tutorial](https://wiki.debian.org/SimplePackagingTutorial)**
-
-**What is `lintian` - [lintian](https://unix.stackexchange.com/questions/147863/what-is-lintian-for)**
+**[What is `lintian`](https://unix.stackexchange.com/questions/147863/what-is-lintian-for)**   
 
 
 

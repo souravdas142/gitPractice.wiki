@@ -1,6 +1,6 @@
 
-*This Instruction Assumes you generate .*[d]deb packages with the help of other instruction available on this wiki.*
-And You may proceed Now.*
+**This Instruction Assumes you had generate all .\*[d]deb packages with the help of other instruction available on this wiki.   
+And You may proceed Now.**
 
 
 
