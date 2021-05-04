@@ -36,10 +36,11 @@ pw-project-root/    <b>----------------- LEVEL0</b>
 </pre>
 
 #### Debianization
-
-Download a new [release](https://gitlab.freedesktop.org/pipewire/pipewire/-/releases) of PW (file name ending with tar.gz) and rename to pipewire\_0.3.xx.orig.tar.gz and place under project dir properly (See above tree).
-untar this file and rename the untared dir `projectName-version[-Arch]` i.e. `pipewire-0.3.xx`
-copy `debian` dir from github local repo and place under `projectName-version[-Arch]` i.e. `pipewire-0.3.xx` dir.
+   
+Download a new [release](https://gitlab.freedesktop.org/pipewire/pipewire/-/releases) of PW (file name ending with tar.gz) and rename to pipewire\_0.3.xx.orig.tar.gz and place under project dir properly (See above tree).       
+untar this file and rename the untared dir `projectName-version[-Arch]` i.e. `pipewire-0.3.xx`    
+copy `debian` dir from github local repo and place under `projectName-version[-Arch]` i.e. `pipewire-0.3.xx` dir.     
+If you want to redestribute do necessory changes under `debian/`.   
 
 
 ### SNAPSHOT OF LEVEL0 AFTER debuild command 
@@ -78,15 +79,15 @@ THIS SIGNATURE SHOULD MATCH WITH YOUR LAUNCHAPD SIGNATURE.
 
 ### DESCRIBE LEVEL2
 
-
-**rules** - Its a makefile syntax file containing how the main ${project_name} compiled, you can find all debhelper(package) based dh_automake or dh_${strings} commands.		after compiling, compiling test has been done, making all shlibs, find missing files and all etc. are done.
+**rules** - Its syntax same as `makefile` defining how the main ${project_name} compiled, you can find all debhelper(package) based dh_automake or dh_${strings} commands.		after compiling, unit test has been done, making all shlibs, find missing files and all etc. are done.
 
 **copyright** - Not that much of important
 
-**changelog** - your project changelog. from here actual project versioning done. will define how your package is important to a system and for which distro_code_name. list of changes since last released. your Full Name with '<'EmailId'>' and 'date' obtained from `date -R`. sign 'changelog file'  against your written mail id in changelog file's top. This email id should your gpg mail id.
+**changelog** - your project's changelog. from here actual project versioning done. And it will define how your package is important to a system and for which distro_code_name. It also define list of changes since last released.And the last line it contains your Full Name with '<'EmailId'>' and 'date' obtained from `date -R`.  `debuild`, `dpkg-buildpakcage` both sign 'changelog file'  against your written mail id in changelog file's top. This email id should your gpg mail id.
+**When repackaging or Upgrading to a new version of your software, you must change the version from here, date obtaining from** `date -R`**, and you may put some changelogs. If you are repakcaging and you are thinking to redestribute you should change the "name" and "email" also.**
 
 EXAMPLE - 
-
+<pre>
 pipewire (0.3.26-3) focal; urgency=medium
 
   * New upstream release
@@ -95,9 +96,10 @@ pipewire (0.3.26-3) focal; urgency=medium
   * Support for 64 channel devices.
 
  -- Sourav Das <souravdas@gmail.com>  Sat, 24 Apr 2021 20:46:29 +0100
+</pre>
 
-control - This is huge to understand. Its better to find online I will link a best website for it. The important term is listed.
-			Depends: ${misc:Depends},${shilibs:Depends} will find at buildtime and substitue this variable.
+**control -** This is huge to understand. Its better to read from [here](https://www.debian.org/doc/debian-policy/ch-controlfields.html).The important term is listed.      
+`Depends: ${misc:Depends},${shilibs:Depends}` will find at buildtime and substitue this variable. you have no controls on them.
 
 
 **\*.install -** 
@@ -181,12 +183,18 @@ esac
 
 </pre>
 
-Under debian directory, directories will be created named sub packages mentioned under every "Package" section under control file.   
-Under each directory a DEBIAN dir is created, containing control,md5sums is created commonly.   
-**control -** the whole subsection control file related package.   
+Under debian/ directory, all ${subPackage} dir will be created. These ${subPackage} are define in debian/control file under `Package` attribute of each section.   
+Under each ${subPackage} dir a DEBIAN/ dir is created, containing mainly control,md5sums. The DEBIAN/ may contain other files also.   
+**control -** It contains the same subsection of related sub package under debian/control file.    
 **md5sums -** md5checksums of files   
 **debian-binary -** only contains project version number    
-**{post,pre}{inst,rm} -** releated package's file    
+**{post,pre}{inst,rm} -** releated sub package's {post,pre}{inst,rm} file under debian/ directory.    
 **conffiles -** don't know.    
 
 other dirs under a subpackage_name dir are files to be insalled on a real root system.    
+
+
+## Reference
+
+[Describing `debian/`](https://www.debian.org/doc/debian-policy/ch-source.html)
+
