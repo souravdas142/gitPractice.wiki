@@ -2,6 +2,19 @@
 
 # General Troubleshoot
 
+### Bug report    
+
+:warning: **You should first search the issue on the `issue tab`, whether the same bug had already been reported or not**      
+**Its time savier for me and you. If you are not satisfied with the answer given there, Just post/ask on the same report thread      
+whatever its in closed or open state.**       
+
+
+## Any Installation related problems    
+
+Its mostly like Your system is not updated with the official repo, or not synced with mirrors for days.       
+This type of issue already had been reported. see [here](https://github.com/pipewire-debian/pipewire-debian/issues/4).        
+
+
 ## If there is no sound comming from your headset/speaker
 
 **Step 1 :** first check your PipeWire server is working 
@@ -31,7 +44,16 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `systemctl restart bluetooth.service`
 
 &nbsp;&nbsp;&nbsp;&nbsp;  **c)** If solved stop here.  
-&nbsp;&nbsp;&nbsp;&nbsp;  **d)** Otherwise go to **step 2**
+&nbsp;&nbsp;&nbsp;&nbsp;  **d)** Otherwise go to **step 2**     
+
+
+## Troubleshooting any broken links      
+
+**If any weblinks/References through out this wiki has been broken, then search that weblinks/References          
+ on [wayback machine](https://archive.org/)**        
+
+
+
 
 
 # Other Troubleshooting Page
