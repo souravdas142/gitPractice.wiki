@@ -39,13 +39,15 @@
 </p>
 
 # PipeWire PPA for Ubuntu (>= 20.04)
-#### _An upstream version of PipeWire for Ubuntu maintained with a 15 day release cycle_
+#### _An upstream version of blueman & PipeWire for Ubuntu maintained with a 15 day release cycle_
 
-|                                               Link                                               |          Description           |
+|                                               Link                                               |          Description     |
 | :----------------------------------------------------------------------------------------------: | :----------------------: |
-|          [Original-PipeWire-Upstream](https://gitlab.freedesktop.org/pipewire/pipewire)          | **Forked** |
-| [PipeWire-debian-Upstream](https://salsa.debian.org/utopia-team/pipewire/-/tree/debian/0.3.25-1) |   **Forked**   |
-|                  [libfdk-aac[12]](https://packages.ubuntu.com/hirsute/libfdk-aac2)                  |     **Dependencies**     |
+|          [Original-PipeWire-Upstream](https://gitlab.freedesktop.org/pipewire/pipewire)          |        **Forked**        |
+| [PipeWire-debian-Upstream](https://salsa.debian.org/utopia-team/pipewire/-/tree/debian/0.3.25-1) |        **Forked**        |
+|            [Original-blueman-Upstream](https://github.com/blueman-project/blueman)               |        **Forked**        |
+|            [blueman-debian-Upstream](https://salsa.debian.org/cschramm/blueman)                  |        **Forked**        |
+|                  [libfdk-aac[12]](https://packages.ubuntu.com/hirsute/libfdk-aac2)               |     **Dependencies**     |
 |                 [libopenaptx0](https://packages.ubuntu.com/hirsute/libopenaptx0)                 |     **Dependencies**     |
 |               [libldacbt-abr2](https://packages.ubuntu.com/hirsute/libldacbt-abr2)               |     **Dependencies**     |
 |               [libldacbt-enc2](https://packages.ubuntu.com/hirsute/libldacbt-enc2)               |     **Dependencies**     |
@@ -134,12 +136,14 @@ If your system doesn't have any sound, please reboot
 - [This Repo Wiki](https://github.com/pipewire-debian/pipewire-debian/wiki)
 - [Upstream-README](https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/master/README.md)
 - [Upstream-wiki](https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/home)
+- [Upstream-blueman-wiki](https://github.com/blueman-project/blueman/wiki)
 - **Gentoo**
     - [Gentoo-wiki](https://wiki.gentoo.org/wiki/PipeWire)
     - [Gentoo-Bluetooth-Wiki](https://wiki.gentoo.org/wiki/Bluetooth)
 - **Arch-Linux** 
     - [Arch-wiki](https://wiki.archlinux.org/index.php/PipeWire)
     - [Arch-Bluetooth-Wiki](https://wiki.archlinux.org/title/Bluetooth)
+    - [blueman](https://wiki.archlinux.org/title/Blueman)
 - [Debian-wiki](https://wiki.debian.org/PipeWire)
 
 # :hammer_and_wrench: Troubleshooting  
@@ -150,12 +154,19 @@ If your system doesn't have any sound, please reboot
 
 If you have any issue regarding this PPA package, create a issue here.
 
-**For features, requests or bugs, create an issue on [upstream](https://gitlab.freedesktop.org/pipewire/pipewire/-/issues).**
+**For features, requests or bugs, create an issue on [upstream](https://gitlab.freedesktop.org/pipewire/pipewire/-/issues) For PW**
+**And for blueman on [here](https://github.com/blueman-project/blueman/issues/new)**    
 
 # :clap: Credits
 
-Original project maintainer:
+Original PipeWire project maintainer:
 [Wim Taymans](https://gitlab.freedesktop.org/wtaymans) - [Source](https://gitlab.freedesktop.org/pipewire/pipewire)
 
 Original maintainers (usually from Debian):
-Utopia Maintenance Team - Jeremy Bicha - [Source](https://salsa.debian.org/utopia-team/pipewire/-/tree/debian/0.3.25-1)
+Utopia Maintenance Team - Jeremy Bicha - [Source](https://salsa.debian.org/utopia-team/pipewire/-/tree/debian/0.3.25-1)      
+
+Original blueman project maintainer:
+[Christopher Schramm](https://github.com/cschramm) - [Source](https://github.com/blueman-project/blueman)   
+
+
+

@@ -57,9 +57,11 @@ This type of issue already had been reported. see [here](https://github.com/pipe
 
 
 # Other Troubleshooting Page
-
-[Upstream](https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Troubleshooting)  
-[Arch-Linux](https://wiki.archlinux.org/title/PipeWire#Troubleshooting)    
-[Gentoo](https://wiki.gentoo.org/wiki/PipeWire#Fixes_and_workarounds)    
+ 
+- [PipeWire Upstream](https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Troubleshooting)  
+- [blueman-Upstream](https://github.com/blueman-project/blueman/wiki/Troubleshooting)
+- [Arch-Linux](https://wiki.archlinux.org/title/PipeWire#Troubleshooting)    
+- [Arch-blueman](https://wiki.archlinux.org/title/Blueman#Troubleshooting)
+- [Gentoo](https://wiki.gentoo.org/wiki/PipeWire#Fixes_and_workarounds)    
 
 
