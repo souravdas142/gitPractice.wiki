@@ -124,7 +124,7 @@ sudo apt-get install blueman-git
 ```   
 
     
-## 3. Post Installation Steps form PipeWire or blueman-git        
+## 3. Post Installation Steps for PipeWire or blueman-git        
 You don't need to uninstall PulseAudio to enable PipeWire, disable and mask PulseAudio related services to stop them    
 ```bash
 systemctl --user --now disable  pulseaudio.{socket,service}
