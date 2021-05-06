@@ -112,9 +112,13 @@ sudo apt install gstreamer1.0-pipewire libpipewire-0.3-{0,dev,modules} libspa-0.
 sudo apt install pipewire-doc     
 
 
-# For blueman-git      
-# Before installing blueman-git, remove and purge any version installed blueman.        
-# If you want to install git version of blueman also        
+# ~~~~~~~~~~~~~ For blueman-git  ~~~~~~~~~~~~~~~          
+
+# Before installing blueman-git, remove and purge any official version of blueman.        
+
+sudo apt-get remove --purge blueman && sudo rm -f /var/lib/blueman/network.state
+
+# Then, to install issue below command.
 
 sudo apt-get install blueman-git         
 ```   
