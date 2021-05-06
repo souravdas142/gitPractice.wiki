@@ -38,8 +38,8 @@
   </a>
 </p>
 
-# PipeWire PPA for Ubuntu (>= 20.04)
-#### _An upstream version of blueman & PipeWire for Ubuntu maintained with a 15 day release cycle_
+# PipeWire & blueman-git PPA for Ubuntu (>= 20.04)
+#### _An upstream version of blueman-git & PipeWire for Ubuntu maintained with a 15 day release cycle_
 
 |                                               Link                                               |          Description     |
 | :----------------------------------------------------------------------------------------------: | :----------------------: |
@@ -87,8 +87,8 @@ echo "deb-src http://ppa.launchpad.net/pipewire-debian/pipewire-upstream/ubuntu 
 :bulb: **Use IFF you have a good reason - mostly for non-Ubuntu distros (eg. Kali, MX, Parrot, Mint, Deepin, etc)**
 
 ```bash
-curl -SsL https://pipewire-debian.github.io/pipewire-debian/KEY.gpg | sudo apt-key add -
-sudo curl -SsL -o /etc/apt/sources.list.d/pipewire.list https://pipewire-debian.github.io/pipewire-debian/pipewire.list
+curl -SsL https://pipewire-debian.github.io/pipewire-debian/ubuntu/KEY.gpg | sudo apt-key add -
+sudo curl -SsL -o /etc/apt/sources.list.d/pipewire.list https://pipewire-debian.github.io/pipewire-debian/ubuntu/pipewire.list
 sudo apt update
 
 ```

@@ -118,7 +118,14 @@ or if you are directly installing, issue :
 `meson install -C build` is enough for that purpose.
 
 
-### Some Tricks
+
+### For Blueman       
+
+See dependencies - [here](https://github.com/blueman-project/blueman/blob/master/Dependencies.md)       
+See Installation Notes - [here](https://github.com/blueman-project/blueman#installing)       
+       
+       
+### Some Tricks       
 
 
 **If you are compiling a current release for 2-3 times, you may usually know what binaryies,files made after a building process.**
