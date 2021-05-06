@@ -93,7 +93,7 @@ sudo apt update
 
 ```
 
-## 2. Install PipeWire
+## 2. Install PipeWire Or blueman-git
 
 ### After adding one of the PPA's, follow the installation instructions below
 
@@ -109,11 +109,18 @@ sudo apt install gstreamer1.0-pipewire libpipewire-0.3-{0,dev,modules} libspa-0.
 
 # Additionally, if you want to install `pipewire-doc`
 
-sudo apt install pipewire-doc
+sudo apt install pipewire-doc     
+
+
+# For blueman-git      
+# Before installing blueman-git, remove and purge any version installed blueman.        
+# If you want to install git version of blueman also        
+
+sudo apt-get install blueman-git         
 ```   
 
     
-## 3. Post Installation Steps    
+## 3. Post Installation Steps form PipeWire or blueman-git        
 You don't need to uninstall PulseAudio to enable PipeWire, disable and mask PulseAudio related services to stop them    
 ```bash
 systemctl --user --now disable  pulseaudio.{socket,service}
@@ -128,6 +135,11 @@ You can check which server is in use by running (as a user):
 pactl info | grep '^Server Name'
 ```
 If your system doesn't have any sound, please reboot    
+
+Incase of blueman, just enable below service.
+```bash
+sudo systemctl enable --now blueman-mechanism.service
+```
 
 
 
