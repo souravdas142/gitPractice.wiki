@@ -14,7 +14,24 @@ instal the build-dependencies
 ```bash       
 sudo apt-get build-dep pipewire       
 ```       
-Thats it Our Build Environment is ready to build PipeWire.
+**If you want to install build-dependencies from `control` file directly :**             
+                                                                                         
+Try `mk-build-deps` from `devscripts` package.                                               
+                                                                                         
+```bash                                                                                  
+mk-build-deps --install <controfile>                                                     
+```                                                                                      
+PS: Make sure you have package `equivs` installed also.                                    
+                                                                                         
+**Its also possible to do this non-interactively e.g. --yes**                            
+                                                                                         
+You need to Override the default `tool`:                                                   
+                                                                                         
+```bash                                                                                  
+mk-build-deps --install --tool='apt-get -o Debug::pkgProblemResolver=yes --n o-install-recommends --yes' debian/control               
+```                                                                                      
+                                                                                         
+Thats it Our Build Environment is ready to build PipeWire.                               
        
 
 #### Getting PipeWire Sources

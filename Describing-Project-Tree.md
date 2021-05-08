@@ -98,6 +98,23 @@ pipewire (0.3.26-3) focal; urgency=medium
  -- Sourav Das <souravdas@gmail.com>  Sat, 24 Apr 2021 20:46:29 +0100
 </pre>
 
+**If you are building for multiple version of ubuntu, you need to must follow the naming convension**    
+**As changelog file determines what should you build name, you need to change here.**      
+
+<pre> So the syntax is,       
+
+${PackageName} (${PackageVersion}-${NoOfRelease}~ubuntu${ubuntuVersion}) ${ubuntuCodeName}; urgency=medium      
+
+example-      
+    
+pipewire (0.3.26-3~ubuntu20.04) focal; urgency=medium        
+
+</pre>       
+
+**And need to upload for each version of ubuntu you want to build against. If you need not to build from source**    
+**for a different version you need to `copy the binaries` for that version of ubuntu  under launchpad.**                
+
+
 **control -** This is huge to understand. Its better to read from [here](https://www.debian.org/doc/debian-policy/ch-controlfields.html).The important term is listed.      
 `Depends: ${misc:Depends},${shilibs:Depends}` will find at buildtime and substitue this variable. you have no controls on them.
 
