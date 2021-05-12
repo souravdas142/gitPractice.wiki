@@ -9,6 +9,7 @@
   * [Compiling PipeWire](Compiling#compiling-pipewire)      
   * [Unit Testing build](Compiling#unit-testing-pipewire-build)
   * [Installing PipeWire](Compiling#installing-pipewire)
+  * [Advance Configuration](https://gitlab.freedesktop.org/jasker5183/test/-/blob/master/Advanced%20Configuration.md)      
   * [Some Tricks & Tips](Compiling#some-tricks)
 * :page_with_curl: [Describing Project Tree](Describing-Project-Tree)      
 * :fire: **Creating Repo**
