@@ -161,7 +161,7 @@ esac
 
 **\*.maintscript** - {pre,post}{inst,rm} scripts are called maintscript. As a novice maintainer, you should avoid any manual editing of maintainer scripts because they are problematic. For more information refer to the [Debian Policy Manual, 6 "Package maintainer scripts and installation procedure"](http://www.debian.org/doc/debian-policy/ch-maintainerscripts.html), and take a look at the example files provided by dh_make.    
 
-**\*.pathch && \*.series -** see it [here](https://raphaelhertzog.com/2011/07/04/how-to-prepare-patches-for-debian-packages/)  
+**\*.patch && \*.series -** see it [here](https://raphaelhertzog.com/2011/07/04/how-to-prepare-patches-for-debian-packages/)  
 
 
 ### Snapshot of level 2 after building 
