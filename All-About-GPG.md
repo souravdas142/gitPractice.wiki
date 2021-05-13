@@ -21,30 +21,60 @@ Refering to [here](https://www.privex.io/articles/what-is-gpg)
 
 see - [here](githubRepo#1-creating-a-gpg-key)
 
-### How to backup safely to transfer from one machine to another and make other machine as development machine?
+### How to backup gpg keys safely to transfer from one machine to another and make other machine as development machine?       
 
-There is nothing special. Let's assume `your@id.here` is your ID.:
+There is nothing special. Let's assume `your@id.here` is your gpgMailID :        
 
 
 **Export keys and ownertrust:**
-
-    gpg --export --armor your@id.here > your@id.here.pub.asc
-    gpg --export-secret-keys --armor your@id.here > your@id.here.priv.asc
-    gpg --export-secret-subkeys --armor your@id.here > your@id.here.sub_priv.asc
-    gpg --export-ownertrust > ownertrust.txt
-
+```bash
+gpg --export --armor your@id.here > your@id.here.pub.asc
+gpg --export-secret-keys --armor your@id.here > your@id.here.priv.asc
+gpg --export-secret-subkeys --armor your@id.here > your@id.here.sub_priv.asc
+gpg --export-ownertrust > ownertrust.txt
+```
 **Import keys and ownertrust:**
 
-    gpg --import your@id.here.pub.asc
-    gpg --import your@id.here.priv.asc
-    gpg --import your@id.here.sub_priv.asc
-    gpg --import-ownertrust ownertrust.txt
-
+```bash
+gpg --import your@id.here.pub.asc
+gpg --import your@id.here.priv.asc
+gpg --import your@id.here.sub_priv.asc
+gpg --import-ownertrust ownertrust.txt
+```
 **Ultimately trust the imported key:**
+```bash
+gpg --edit-key your@id.here
+gpg> trust
+Your decision? 5 (Ultimate trust)
+```
 
-    gpg --edit-key your@id.here
-    gpg> trust
-    Your decision? 5 (Ultimate trust)
+### How to backup openssh keys safely to transfer from one machine to another and make other machine as development machine?         
+
+**Backup openssh keys**       
+1. To backup you just need to make a tar ball of your `~/.ssh` directory.   
+2. Additionally make another tar ball of `/etc/ssh/` directory for safe purpose.            
+3. Keep these tar balls in a secure and safe place.       
+
+**Restoring Backuped openssh keys**       
+1. `extract the tar ball at your `~/` director (that is created at 1st step)       
+2. `cd` into `~/.ssh` directory       
+3. Change file permissions and ownership of below files.       
+```bash       
+chown USER:USER ~/.ssh/id_rsa*       
+chmod 600 ~/.ssh/id_rsa       
+chmod 600 ~/.ssh/known_hosts       
+chmod 600 ~/.ssh/authorized_keys
+chmod 644 ~/.ssh/id_rsa.pub       
+```       
+4. Start the ssh-agent.       
+```bash       
+exec ssh-agent bash       
+```       
+5. Add your SSH private key to the ssh-agent.       
+```bash       
+ssh-add ~/.ssh/id_rsa       
+```       
+
 
 
 ## Debian package Releated  
@@ -94,7 +124,9 @@ Refering to - [here](https://blog.packagecloud.io/eng/2014/10/28/howto-gpg-sign-
 
 #### Multiple SSh   
 
-[SSH Keys with Multiple GitHub Accounts](https://medium.com/@trionkidnapper/ssh-keys-with-multiple-github-accounts-c67db56f191e)    
+[SSH Keys with Multiple GitHub Accounts](https://medium.com/@trionkidnapper/ssh-keys-with-multiple-github-accounts-c67db56f191e)          
+[Backup & restore openssh keys on antoher machine1](https://medium.com/@mattdark/backup-restore-github-gpg-ssh-keys-a335db22b953)      
+[Backup & restore openssh keys on antoher machine2](https://askubuntu.com/questions/88712/how-do-i-backup-ssh-keys)      
 
 
 
