@@ -19,7 +19,7 @@ Refering to [here](https://www.privex.io/articles/what-is-gpg)
 
 ### How to Generate ?
 
-see - [here](githubRepo#1-creating-a-gpg-key)
+see - [here](Hosting-a-Github-Repo#1-creating-a-gpg-key)
 
 ### How to backup gpg keys safely to transfer from one machine to another and make other machine as development machine?       
 
@@ -100,7 +100,7 @@ Refering to - [here](https://blog.packagecloud.io/eng/2014/10/28/howto-gpg-sign-
 
 ### Other Sources - 
 
-[GnuPG - ArchWiki](https://www.gnupg.org/documentation/manuals/gnupg/)  
+[GnuPG - ArchWiki](https://wiki.archlinux.org/title/GnuPG)  
 [GnuPrivacyGuardHowto - Community Help Wiki](https://help.ubuntu.com/community/GnuPrivacyGuardHowto)  
 [Top (Using the GNU Privacy Guard)](https://www.gnupg.org/documentation/manuals/gnupg/)  
 [Ubuntu Manpage: gpg - OpenPGP encryption and signing tool](https://manpages.ubuntu.com/manpages/impish/en/man1/gpg.1.html)  
