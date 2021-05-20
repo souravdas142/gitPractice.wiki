@@ -25,10 +25,11 @@ PS: Make sure you have package `equivs` installed also.
                                                                                          
 **Its also possible to do this non-interactively e.g. --yes**                            
                                                                                          
-You need to Override the default `tool`:                                                   
+You need to Override the default `tool`, to increase download speed, you can use `apt-fast` (from this [PPA](https://launchpad.net/~apt-fast/+archive/ubuntu/stable))        
+instead of `apt-get`  And you can also override the default options to minimize the download size, like below. :         
                                                                                          
 ```bash                                                                                  
-mk-build-deps --install --tool='apt-get -o Debug::pkgProblemResolver=yes --n o-install-recommends --yes' debian/control               
+mk-build-deps --install --tool='apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --no-install-suggests --yes' debian/control               
 ```                                                                                      
                                                                                          
 Thats it Our Build Environment is ready to build PipeWire.                               
