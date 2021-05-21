@@ -159,7 +159,28 @@ esac
 
 **trigger -** trigger some action at a instance.
 
-**\*.maintscript** - {pre,post}{inst,rm} scripts are called maintscript. As a novice maintainer, you should avoid any manual editing of maintainer scripts because they are problematic. For more information refer to the [Debian Policy Manual, 6 "Package maintainer scripts and installation procedure"](http://www.debian.org/doc/debian-policy/ch-maintainerscripts.html), and take a look at the example files provided by dh_make.    
+**\*.maintscript** - {pre,post}{inst,rm} scripts are called maintscript. As a novice maintainer, you should avoid any manual editing of maintainer scripts because they are problematic. For more information refer to the [Debian Policy Manual, 6 "Package maintainer scripts and installation procedure"](http://www.debian.org/doc/debian-policy/ch-maintainerscripts.html), and take a look at the example files provided by dh_make.   *** This should be deleted.
+
+
+
+### Some uses of `*.maintscript` - 
+**DpkgConffileHandling -** Sometimes you need to handle with the user modified conf files. If you don't handle this situation a package removeation,
+installalationv or reinsall can make seriouse accident that can lead to remove those modified conf files. In this case you can tell `dpkg` that to 
+run a script at a instant of a action, what to do with those conf files. you can do the following things :          
+
+If a package wants to install new conf files,          
+1. you have to check whether its the same conf file (content wise) like the prev one.           
+   If its the same you are fare to replace that file.          
+   If its the not same you have to backup the old one and replace the new conf files.          
+2. If there are no conffiles already then don't run the scriipt further, you have to check this at the very first of the script.          
+
+read [this](https://wiki.debian.org/DpkgConffileHandling) and [this](https://manpages.debian.org/jessie/dpkg/dpkg-maintscript-helper.1.en.html) tutorial for further information.          
+
+**User interaction -** You can Interact with the user before unpacking the package for the confirmation of some services to be stoped or
+ something else that need to be must done before unpacking the package. This is usally done in `preinst` script.      
+
+
+**And there are many uses case, these 2 are only example.**
 
 **\*.patch && \*.series -** see it [here](https://raphaelhertzog.com/2011/07/04/how-to-prepare-patches-for-debian-packages/)  
 
