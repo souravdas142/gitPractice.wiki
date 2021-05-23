@@ -146,7 +146,7 @@ sudo sed -i 's/.*autospawn.*/autospawn = no/g' /etc/pulse/client.conf
 pulseaudio --kill        
 ```        
 
-**Since version `0.3.28` conf files are moved to `/usr/share/` directory from `/etc/` but In our package conf files are installed on both location, From `0.3.29` 
+<img src="https://raw.githubusercontent.com/wiki/pipewire-debian/pipewire-debian/images/icons/warning.svg" width=22 height=22> **Since version `0.3.28` conf files are moved to `/usr/share/` directory from `/etc/` but In our package conf files are installed on both location, From `0.3.29` 
 It will be shifted to upstream default means conf files will be only installed under `/usr/share/`, You have to copy them to `/etc/` directory manually.**
 
 
@@ -180,7 +180,7 @@ sudo systemctl enable --now blueman-mechanism.service
     - [Arch-wiki](https://wiki.archlinux.org/index.php/PipeWire)
     - [Arch-Bluetooth-Wiki](https://wiki.archlinux.org/title/Bluetooth)
     - [blueman](https://wiki.archlinux.org/title/Blueman)
-- [Debian-wiki](https://wiki.debian.org/PipeWire)
+- [Debian-wiki](https://wiki.debian.org/PipeWire) &nbsp; &nbsp; &nbsp; **[Depricated for this PPA]**
 
 # <img src="https://raw.githubusercontent.com/wiki/pipewire-debian/pipewire-debian/images/icons/wrench_and_hammer.svg" width=48 height=48> Troubleshooting  
 
