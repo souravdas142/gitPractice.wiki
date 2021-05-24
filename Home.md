@@ -105,7 +105,7 @@ sudo apt install libfdk-aac2 libldacbt-{abr,enc}2 libopenaptx0
 # If `libfdk-aac2` not found install `libfdk-aac1`
 # Install pipewire and additional packages
 
-sudo apt install gstreamer1.0-pipewire libpipewire-0.3-{0,dev,modules} libspa-0.2-{bluetooth,dev,jack,modules} pipewire{,-{audio-client-libraries,bin,locales,tests}}
+sudo apt install gstreamer1.0-pipewire libpipewire-0.3-{0,dev,modules} libspa-0.2-{bluetooth,dev,jack,modules} pipewire{,-{audio-client-libraries,pulse,media-session,bin,locales,tests}}
 
 # Additionally, if you want to install `pipewire-doc`
 
@@ -146,9 +146,13 @@ sudo sed -i 's/.*autospawn.*/autospawn = no/g' /etc/pulse/client.conf
 pulseaudio --kill        
 ```        
 
-<img src="https://raw.githubusercontent.com/wiki/pipewire-debian/pipewire-debian/images/icons/warning.svg" width=22 height=22> **Since version `0.3.28` conf files are moved to `/usr/share/` directory from `/etc/` but In our package conf files are installed on both location, From `0.3.29` 
-It will be shifted to upstream default means conf files will be only installed under `/usr/share/`, You have to copy them to `/etc/` directory manually.**
+<img src="https://raw.githubusercontent.com/wiki/pipewire-debian/pipewire-debian/images/icons/warning.svg" width=22 height=22> **Since version `0.3.28` conf files are moved to `/usr/share/` directory from `/etc/`.  You have to copy them to `/etc/` directory manually. From Now `/etc/pipewire/` can be used as system wide drop in for User edited conf files. `conffile` overridden behaviour is `$HOME/.config/pipewire > /etc/pipewire > /usr/share/pipewire`**              
 
+To copy conffiles from `/usr/share/` to `/etc/`, issue below command. **(Optional)**     
+
+```bash
+sudo cp -vRa /usr/share/pipewire /etc/
+```
 
 Enable and start PipeWire related services    
 ```bash
