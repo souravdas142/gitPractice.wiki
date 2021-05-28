@@ -73,6 +73,11 @@ sudo apt-get update
 # a file under /etc/apt/sources.list.d/ containing source mirror list. 
 # First Download key from keyservers directly into the trusted set of keys, Run 2 commands below.
 
+gpg --keyserver keyserver.ubuntu.com --recv-keys 25088A0359807596
+gpg -a --export 25088A0359807596 | sudo apt-key add -
+
+# Or, 
+
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 25088A0359807596
 
 echo "deb http://ppa.launchpad.net/pipewire-debian/pipewire-upstream/ubuntu $(lsb_release -cs) main" | sudo tee -a /etc/apt/sources.list.d/pipewire-upstream.list
