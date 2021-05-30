@@ -82,6 +82,9 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 25088A0359807596
 
 echo "deb http://ppa.launchpad.net/pipewire-debian/pipewire-upstream/ubuntu $(lsb_release -cs) main" | sudo tee -a /etc/apt/sources.list.d/pipewire-upstream.list
 
+# For Non ubuntu Debian based Users, Edit `/etc/apt/sources.list.d/pipewire-upstream.list` and change your `distro_code_name` equivalent to any one of ubuntu 
+# `distro_code_name`. (For example, MX Linux 19.4 based on Debian buster, And equivalent to `ubuntu 18.04`, so replace `buster` with `bionic` in the mentioned file.)
+
 # Below is generaly not required unless you are not inspecting a package or not thinking about repackaging from the source.
 
 echo "deb-src http://ppa.launchpad.net/pipewire-debian/pipewire-upstream/ubuntu $(lsb_release -cs) main" | sudo tee -a /etc/apt/sources.list.d/pipewire-upstream.list
@@ -135,7 +138,7 @@ You don't need to uninstall PulseAudio to enable PipeWire, disable and mask Puls
 systemctl --user --now disable  pulseaudio.{socket,service}
 systemctl --user mask pulseaudio        
 ```
-**Additional steps for ubuntu 18.04**        
+**Additional steps for ubuntu 18.04 Or Equivalent distros**        
 
 ```bash        
 # You need to tell Pulseaudio not to respawn itself by issuing this command:     
@@ -146,10 +149,38 @@ sed -i 's/.*autospawn.*/autospawn = no/g' ~/.config/pulse/client.conf
 
 sudo sed -i 's/.*autospawn.*/autospawn = no/g' /etc/pulse/client.conf        
 
+# Additonally if `/etc/pulse/client.conf.d/00-enable-autospawn.conf` this file exist do (Mx Linux)
+
+sudo sed -i 's/.*autospawn.*/autospawn = no/g' /etc/pulse/client.conf.d/00-enable-autospawn.conf       
+
+
 # And finally issue        
 
 pulseaudio --kill        
 ```        
+
+**For Mx Linux Or `init` system**
+
+<pre>
+<code>
+# Mx Linux uses init system by default, Anyone using `systemd` ignore this section.
+
+# Some users feel anoying to start `pipewire` services becasue of PW doesn't shift any scripts for non systemd, So Now how to start 
+# All `pipewire` services in init system?
+
+# There is a solution on internet see this : <a href="https://www.linuxquestions.org/questions/slackware-14/using-pipewire-instead-of-pulseaudio-in-slackware-15-a-4175693980">Slackware Solution</a> the idea is same for Mx Linux also
+
+# For the above solution you have to install <a href="https://github.com/raforg/daemon">daemon program</a> or do the below modifcation on those `.desktop` files.
+
+substitue this `Exec=/usr/bin/pipewire` line with above `pipewire.desktop` file where you find lines starting with `Exec`. 
+substitue this `Exec=/usr/bin/pipewire-pulse` line with above `pipewire-pulse.desktop` file where you find lines starting with `Exec`. 
+substitue this `Exec=/usr/bin/pipewire-media-session` line with above `pipewire-media-session.desktop` file where you find lines starting with `Exec`. 
+
+# Also If there is `/etc/xdg/autostart/pulseaudio.desktp` file exist, you have to backup this file to somewhere or have to delete it.
+
+
+</code>
+</pre>
 
 <img src="https://raw.githubusercontent.com/wiki/pipewire-debian/pipewire-debian/images/icons/warning.svg" width=22 height=22> **Since version `0.3.28` conf files are moved to `/usr/share/` directory from `/etc/`.  You have to copy them to `/etc/` directory manually. From Now `/etc/pipewire/` can be used as system wide drop in for User edited conf files. `conffile` overridden behaviour is `$HOME/.config/pipewire > /etc/pipewire > /usr/share/pipewire`**              
 
@@ -159,7 +190,7 @@ To copy conffiles from `/usr/share/` to `/etc/`, issue below command. **(Optiona
 sudo cp -vRa /usr/share/pipewire /etc/
 ```
 
-Enable and start PipeWire related services    
+Enable and start PipeWire related services (`init` systemc users, Ignore this)       
 ```bash
 systemctl --user --now enable pipewire{,-pulse}.{socket,service} pipewire-media-session.service
 ```
