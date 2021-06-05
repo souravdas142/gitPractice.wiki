@@ -11,8 +11,36 @@ whatever its in closed or open state.**
 
 ## Any Installation related problems    
 
-Its mostly like Your system is not updated with the official repo, or not synced with mirrors for days.       
+1. Its mostly like Your system is not updated with the official repo, or not synced with mirrors for days.       
 This type of issue already had been reported. see [here](https://github.com/pipewire-debian/pipewire-debian/issues/4).        
+
+2. If There are any errors occured while installing (mostly dependencies error), and PipeWire (Old Version) comes preinstalled with your Distro 
+   And you are upgrading, You may occured dependencies problem while installing. This is because some packages are splited from others so 
+   Their dependencies are also changed/removed/added.
+
+   To successfully install PipeWire in above situation, Let PipeWire install with default installation instruction, and Let the error occured.
+   After that just do a,
+
+   ```bash
+   sudo apt-get install --fix-broken
+   ```
+
+   This will install PipeWire successfully by resolving all dependencies automatically.
+
+
+
+# Uninstallation Related Problems
+
+If PipeWire was installed by default on your system, There are no way to completely remove it, because other packages may have dependency 
+on PipeWire, You can only downgrade PipeWire to the system default version in that case. If you are forcefully want to remove you may see involvements
+of  Lots of packages ready to be uninstalled.
+
+To downgrade PipeWire along with all packages that were installed/upgraded with PipeWire, use `ppa-purge` program, To downgrade. There are lots of tutorial
+available on `ppa-purge` on the internet, Please search. `ppa-purge` program is already available on ubuntu official repo. Distros where `ppa-purge` program not 
+available officially, They can install from this PPA also. The installation process follow the same as pipewire, Please see [installation](https://pipewire-debian.github.io/pipewire-debian/#2-install-pipewire-or-blueman-git) Section.
+
+
+
 
 
 ## If there is no sound comming from your headset/speaker
