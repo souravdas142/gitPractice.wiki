@@ -54,7 +54,7 @@
 
 ## [Launchpad PPA](https://launchpad.net/~pipewire-debian/+archive/ubuntu/pipewire-upstream)
 
-<img src="https://raw.githubusercontent.com/wiki/pipewire-debian/pipewire-debian/images/icons/warning.svg" width=22 height=22>&nbsp; **This repo (`master` branch which is <img src="https://raw.githubusercontent.com/wiki/pipewire-debian/pipewire-debian/images/icons/deprecated.svg" width=105 height=13> ) Can be viewed as a mirror of Launchpad PPA. I will keep sync this with the LP PPA. As this is `deprecated` use [this secion](#add-the-launchpad-ppa) section alternatively.** 
+<img src="https://raw.githubusercontent.com/wiki/pipewire-debian/pipewire-debian/images/icons/warning.svg" width=22 height=22>&nbsp; **This repo (`master` branch which is <img src="https://raw.githubusercontent.com/wiki/pipewire-debian/pipewire-debian/images/icons/deprecated.svg" width=105 height=13> ) Can be viewed as a mirror of Launchpad PPA. I will keep sync this with the LP PPA. As this is `deprecated` use [this section](#add-the-launchpad-ppa) section alternatively.** 
 
 <img src="https://raw.githubusercontent.com/wiki/pipewire-debian/pipewire-debian/images/icons/information.svg" width=28 height=28>&nbsp; **The [development](https://github.com/pipewire-debian/pipewire-debian/tree/development) branch is important as I will be using that branch to push new patches related to building PipeWire, blueman-git and their dependencies.**
 
