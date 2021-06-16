@@ -182,7 +182,7 @@ read [this](https://wiki.debian.org/DpkgConffileHandling) and [this](https://man
 
 **And there are many uses case, these 2 are only example.**
 
-**\*.patch && \*.series -** see it [here](https://raphaelhertzog.com/2011/07/04/how-to-prepare-patches-for-debian-packages/)  
+**\*.patch && \*.series -** see it [here](https://raphaelhertzog.com/2011/07/04/how-to-prepare-patches-for-debian-packages/) and [here](https://raphaelhertzog.com/2012/08/08/how-to-use-quilt-to-manage-patches-in-debian-packages/) or [here](https://wiki.debian.org/UsingQuilt)  
 
 
 ### Snapshot of level 2 after building 
