@@ -69,7 +69,7 @@ TO OBTAIN **(2)** only DON'T DO PREV. INSTRUCTION. THIS INSTRUCTION FOR LAUNCHPA
 
 **(2) -** ( "*.changes" file have all file's shachecksums that need to be uploaded to launchpad with `dput`)  
 	( to upload to launchpad, at this level you have to run to generate **(2)** related files (`debuild -S -sa` with orig.tar.xz or   
-	without orig.tar.xz `dput -S sd`) this will generate all files need to be uploaded.  
+	without orig.tar.xz `debuild -S -sd`) this will generate all files need to be uploaded.  
 	for this under `~/.devscripts` file you have to write a variable "DEBSIGN_KEYID=${YOUR_16CHAR_GPG_KEY_ID}"  
 WHAT IS GPG_KEY_ID - a short key 8 or 16 char long hexadecimal value of 40 char long gpg private key   
 How to find that key? - `gpg --list-signatures` - run this, you will find it on last line before date.   

@@ -1,5 +1,5 @@
 
-pewire uses a build tool called [Meson](https://github.com/mesonbuild/meson) as a basis for its build process.  It's a tool with some resemblance to Autotools and CMake. Meson again generates build files for a lower level build tool called [Ninja](https://github.com/ninja-build/ninja) working in about the same level of abstraction as more familiar GNU Make does. 
+pipewire uses a build tool called [Meson](https://github.com/mesonbuild/meson) as a basis for its build process.  It's a tool with some resemblance to Autotools and CMake. Meson again generates build files for a lower level build tool called [Ninja](https://github.com/ninja-build/ninja) working in about the same level of abstraction as more familiar GNU Make does. 
 
 #### Installing Build Dependencies      
      
